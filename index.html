@@ -143,10 +143,10 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
 .brief .b-verse{font-size:13px; color:var(--gold-bright); margin-top:5px; line-height:1.45;}
 
 /* ---------- Controls ---------- */
-.controls{padding:14px 16px 10px; display:flex; flex-direction:column; gap:11px;
-  position:sticky; top:var(--tbh,96px); z-index:55;
+.controls{padding:14px 16px 10px; display:flex; flex-direction:column; gap:11px;}
+.controls.pinned{position:fixed; top:var(--tbh,96px); left:0; right:0; z-index:55;
   background:rgba(11,18,38,.97); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
-  border-bottom:1px solid var(--line-soft);}
+  border-bottom:1px solid var(--line-soft); box-shadow:0 10px 28px rgba(0,0,0,.35);}
 .search-wrap{display:flex; align-items:center; gap:8px; background:var(--panel);
   border:1px solid var(--line); border-radius:999px; padding:4px 6px 4px 14px;}
 .search-wrap .search-icon{font-size:16px;}
@@ -1614,6 +1614,31 @@ if (IN_APP){
 }
 function syncTbh(){ var tb = $('topbar'); if (tb) document.documentElement.style.setProperty('--tbh', tb.offsetHeight + 'px'); }
 syncTbh(); addEventListener('resize', syncTbh); addEventListener('load', syncTbh);
+var ctlEl = document.querySelector('.controls');
+if (ctlEl && ctlEl.parentNode){
+  var ctlSpacer = document.createElement('div');
+  ctlSpacer.style.display = 'none';
+  ctlEl.parentNode.insertBefore(ctlSpacer, ctlEl);
+  var pinCheck = function(){
+    if (document.body.classList.contains('shot-mode')){
+      ctlEl.classList.remove('pinned'); ctlSpacer.style.display = 'none'; return;
+    }
+    var tbh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--tbh'), 10) || 96;
+    var slotTop = ctlSpacer.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > slotTop - tbh){
+      if (!ctlEl.classList.contains('pinned')){
+        ctlSpacer.style.height = ctlEl.offsetHeight + 'px';
+        ctlSpacer.style.display = 'block';
+        ctlEl.classList.add('pinned');
+      }
+    } else if (ctlEl.classList.contains('pinned')){
+      ctlEl.classList.remove('pinned'); ctlSpacer.style.display = 'none';
+    }
+  };
+  addEventListener('scroll', pinCheck, { passive:true });
+  addEventListener('resize', pinCheck);
+  pinCheck();
+}
 var wxEl2 = $('weather');
 if (wxEl2) wxEl2.addEventListener('click', function(){ toast('↻ Refreshing weather…'); loadWeather(); });
 (function(){
