@@ -1955,5 +1955,9 @@ TOOLS.forEach(function(tool){
   toolsGrid.appendChild(b);
 });
 </script>
+
+<!-- Directory sync Dec 2: out-of-the-way fullscreen toggle (Nathan's standing requirement) -->
+<button id="n8FsBtn" type="button" aria-label="Toggle full screen" title="Full screen" style="position:fixed;right:10px;bottom:10px;z-index:99999;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(8,12,22,.55);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.45;transition:opacity .2s;padding:0;margin:0">⛶</button>
+<script>(function(){var b=document.getElementById('n8FsBtn');if(!b)return;b.addEventListener('mouseenter',function(){b.style.opacity='.95';});b.addEventListener('mouseleave',function(){b.style.opacity='.45';});function sync(){var f=!!document.fullscreenElement;b.textContent=f?'\u{1F5D5}':'⛶';b.title=f?'Exit full screen':'Full screen';b.setAttribute('aria-label',f?'Exit full screen':'Toggle full screen');}b.addEventListener('click',function(){if(document.fullscreenElement){document.exitFullscreen();}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}});document.addEventListener('fullscreenchange',sync);sync();})();</script>
 </body>
 </html>
