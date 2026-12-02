@@ -145,7 +145,7 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
 /* ---------- Controls ---------- */
 .controls{padding:14px 16px 10px; display:flex; flex-direction:column; gap:11px;
   position:sticky; top:var(--tbh,96px); z-index:55;
-  background:rgba(11,18,38,.93); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
+  background:rgba(11,18,38,.97); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
   border-bottom:1px solid var(--line-soft);}
 .search-wrap{display:flex; align-items:center; gap:8px; background:var(--panel);
   border:1px solid var(--line); border-radius:999px; padding:4px 6px 4px 14px;}
@@ -462,6 +462,7 @@ body.shot-mode #to-top{display:none !important;}
 #wx-wrap{padding:2px 16px 0; position:relative; z-index:1;}
 #weather{cursor:pointer;}
 body.searching .brief, body.searching #wx-wrap{display:none;}
+.controls2{padding:2px 16px 4px; display:flex; flex-direction:column; gap:11px;}
 .rs-item{display:inline-flex; align-items:center; gap:3px;}
 .rs-del{border:1px solid var(--line); background:var(--panel2); color:var(--muted); border-radius:999px; width:22px; height:22px; font-size:11px; line-height:1; padding:0; flex-shrink:0;}
 .rs-chip{max-width:44vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -1616,10 +1617,17 @@ syncTbh(); addEventListener('resize', syncTbh); addEventListener('load', syncTbh
 var wxEl2 = $('weather');
 if (wxEl2) wxEl2.addEventListener('click', function(){ toast('↻ Refreshing weather…'); loadWeather(); });
 (function(){
+  var ctl = document.querySelector('.controls');
+  if (!ctl) return;
+  var c2 = document.createElement('section');
+  c2.className = 'controls2';
+  ctl.after(c2);
+  ['recent-searches', 'recent-row'].forEach(function(id){ var el = $(id); if (el) c2.appendChild(el); });
+  var viewRow = $('fav-toggle') ? $('fav-toggle').parentElement : null;
+  if (viewRow && viewRow.parentElement === ctl) c2.appendChild(viewRow);
   var rows = document.querySelectorAll('footer .f-row'), accRow = null;
   rows.forEach(function(r){ if (r.querySelector('.accent-btn')) accRow = r; });
-  var ctl = document.querySelector('.controls');
-  if (accRow && ctl) ctl.appendChild(accRow);
+  if (accRow) c2.appendChild(accRow);
 })();
 document.addEventListener('click', function(e){
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
