@@ -1648,8 +1648,8 @@ if (wxEl2) wxEl2.addEventListener('click', function(){ toast('↻ Refreshing wea
   c2.className = 'controls2';
   ctl.after(c2);
   ['recent-searches', 'recent-row'].forEach(function(id){ var el = $(id); if (el) c2.appendChild(el); });
-  var viewRow = $('fav-toggle') ? $('fav-toggle').parentElement : null;
-  if (viewRow && viewRow.parentElement === ctl) c2.appendChild(viewRow);
+  var ctlRow = $('surprise-btn') ? $('surprise-btn').parentElement : null;
+  if (ctlRow && ctlRow.parentElement === ctl) c2.appendChild(ctlRow);
   var rows = document.querySelectorAll('footer .f-row'), accRow = null;
   rows.forEach(function(r){ if (r.querySelector('.accent-btn')) accRow = r; });
   if (accRow) c2.appendChild(accRow);
