@@ -1,6 +1,6 @@
 /* N8 Command Deck Mobile — service worker (offline-first)
    Bump VERSION whenever the shell changes so phones pick up the new build. */
-const VERSION = 'n8cd-v13';
+const VERSION = 'n8cd-v14';
 const CORE = [
   './',
   './index.html',
