@@ -103,8 +103,8 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
 
 /* ---------- Weather strip (Animation 7: slide-in + stagger) ---------- */
 .weather{
-  display:flex; align-items:stretch; gap:8px; margin-top:12px;
-  padding:9px 10px; background:rgba(2,6,23,.5);
+  display:flex; align-items:stretch; gap:10px; margin-top:14px;
+  padding:11px 12px; background:rgba(2,6,23,.5);
   border:1px solid var(--line); border-radius:14px; overflow-x:auto; scrollbar-width:none;
   animation:wxIn .6s ease both;
   -webkit-mask-image:linear-gradient(90deg,#000 93%,transparent 100%);
@@ -115,9 +115,9 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
 .wx-now{display:flex; flex-direction:column; justify-content:center; min-width:108px;
   padding-right:10px; border-right:1px solid var(--line); font-size:14.5px; font-weight:700; line-height:1.35;}
 .wx-now-sub{font-size:11.5px; font-weight:600; color:var(--muted);}
-.wx-days{display:flex; gap:6px; flex:1;}
+.wx-days{display:flex; gap:8px; flex:1;}
 .wx-day{flex:1; min-width:70px; display:flex; flex-direction:column; align-items:center; gap:1px;
-  padding:5px 3px; border-radius:10px; background:rgba(16,185,129,.07); text-align:center;
+  padding:6px 4px; border-radius:10px; background:rgba(16,185,129,.07); text-align:center;
   animation:wxIn .5s ease both;}
 .wx-day-name{font-size:10.5px; font-weight:700; letter-spacing:.4px; color:var(--gold-bright); text-transform:uppercase;}
 .wx-day-emoji{font-size:21px; line-height:1.15;}
@@ -133,7 +133,7 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
 
 /* ---------- Daily Brief card (Feature 5) ---------- */
 .brief{
-  margin:14px 16px 0; padding:14px 16px; border-radius:var(--radius);
+  margin:16px 16px 0; padding:16px 18px; border-radius:var(--radius);
   background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(212,160,23,.10) 60%,rgba(16,185,129,.05));
   border:1px solid var(--line); display:flex; gap:12px; align-items:center;
 }
@@ -143,8 +143,8 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
 .brief .b-verse{font-size:13px; color:var(--gold-bright); margin-top:5px; line-height:1.45;}
 
 /* ---------- Controls ---------- */
-.controls{padding:14px 16px 10px; display:flex; flex-direction:column; gap:11px;}
-.controls.pinned{position:fixed; top:var(--tbh,96px); left:0; right:0; z-index:55;
+section.controls{padding:16px 16px 12px; display:flex; flex-direction:column; gap:13px; position:sticky; top:var(--tbh,96px); z-index:55;}
+.controls.stuck{
   background:rgba(11,18,38,.97); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
   border-bottom:1px solid var(--line-soft); box-shadow:0 10px 28px rgba(0,0,0,.35);}
 .search-wrap{display:flex; align-items:center; gap:8px; background:var(--panel);
@@ -158,7 +158,7 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
   display:flex; align-items:center; justify-content:center;}
 .icon-btn:active{transform:scale(.93);}
 .icon-btn.rec{border-color:var(--danger); color:var(--danger); animation:gemPulse 1s infinite;}
-.chips{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none;
+.chips{display:flex; gap:9px; overflow-x:auto; padding-bottom:5px; scrollbar-width:none;
   -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent 100%);
   mask-image:linear-gradient(90deg,#000 94%,transparent 100%);}
 .chips::-webkit-scrollbar{display:none;}
@@ -174,9 +174,9 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
 .ctl-btn.gold{border-color:var(--gold); color:var(--gold-bright);}
 
 /* ---------- Sections & grid (Animation 2: cascade, Animation 8: filter fade) ---------- */
-main{padding:6px 16px 30px;}
-.section-title{font-size:17px; font-weight:800; margin:20px 0 10px; display:flex; align-items:center; gap:8px;}
-.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:14px;}
+main{padding:8px 16px 34px;}
+.section-title{font-size:17px; font-weight:800; margin:24px 0 12px; display:flex; align-items:center; gap:8px;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:16px;}
 @media (max-width:380px){
   .brand-title{font-size:19px;}
   .install-btn{font-size:12.5px; padding:8px 11px;}
@@ -341,7 +341,7 @@ body.flash-on #flash-exit{display:block; visibility:visible;}
 .aurora i:nth-child(3){width:34vw; height:34vw; background:#d4a017; opacity:.07; top:38%; left:55%; animation:auroraDrift 38s ease-in-out infinite alternate;}
 @keyframes auroraDrift{from{transform:translate(0,0) scale(1);}to{transform:translate(6vw,4vh) scale(1.15);}}
 .topbar{z-index:60;}
-.brief,.controls,main,footer{position:relative; z-index:1;}
+.brief,main,footer{position:relative; z-index:1;}
 
 /* Animation 10: section reveal on scroll */
 .reveal{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
@@ -434,7 +434,7 @@ body.flash-on #flash-exit{display:block; visibility:visible;}
 @keyframes spinSlow{to{transform:rotate(360deg);}}
 @keyframes sway{0%,100%{transform:translateX(0);}50%{transform:translateX(3px);}}
 .wx-day{cursor:pointer;}
-.wx-shift{margin-top:6px; font-size:12.5px; line-height:1.45; color:var(--muted); padding:0 2px;}
+.wx-shift{margin-top:8px; font-size:12.5px; line-height:1.45; color:var(--muted); padding:0 2px; animation:dropIn .45s ease both;}
 .wx-shift b{color:var(--gold-bright); font-weight:700;}
 /* Accent themes + compact density */
 body[data-accent="gold"]{--emerald:#c9930a; --emerald-bright:#fbbf24;}
@@ -459,10 +459,10 @@ body.compact .tile-desc{font-size:11.5px;}
 body.shot-mode #to-top{display:none !important;}
 
 /* ---------- v1.8.0 — Fleet-24 fix round ---------- */
-#wx-wrap{padding:2px 16px 0; position:relative; z-index:1;}
+#wx-wrap{padding:4px 16px 0; position:relative; z-index:1;}
 #weather{cursor:pointer;}
 body.searching .brief, body.searching #wx-wrap{display:none;}
-.controls2{padding:2px 16px 4px; display:flex; flex-direction:column; gap:11px;}
+.controls2{padding:4px 16px 6px; display:flex; flex-direction:column; gap:13px;}
 .rs-item{display:inline-flex; align-items:center; gap:3px;}
 .rs-del{border:1px solid var(--line); background:var(--panel2); color:var(--muted); border-radius:999px; width:22px; height:22px; font-size:11px; line-height:1; padding:0; flex-shrink:0;}
 .rs-chip{max-width:44vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -473,7 +473,7 @@ body.searching .brief, body.searching #wx-wrap{display:none;}
 body.shot-mode *, body.shot-mode *::before, body.shot-mode *::after{animation:none !important; transition:none !important;}
 body.shot-mode .topbar{position:static; backdrop-filter:none; -webkit-backdrop-filter:none;}
 body.shot-mode .controls{position:static;}
-body.shot-mode #muse-fab, body.shot-mode #confetti, body.shot-mode .aurora{display:none !important;}
+body.shot-mode #muse-fab, body.shot-mode #confetti, body.shot-mode .aurora, body.shot-mode #stars{display:none !important;}
 body.shot-mode .tile{opacity:1 !important;}
 body.shot-mode .reveal{opacity:1 !important; transform:none !important;}
 body.shot-mode .weather, body.shot-mode .chips{-webkit-mask-image:none; mask-image:none;}
@@ -491,22 +491,40 @@ body.shot-mode .weather, body.shot-mode .chips{-webkit-mask-image:none; mask-ima
 
 .pill-new{background:var(--emerald); color:#1a0e02; font-size:9.5px; font-weight:900; padding:2px 6px; border-radius:99px; letter-spacing:.4px;}
 .pill-ver{border:1px solid var(--line); color:var(--muted); font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:99px;}
-.wx-alert{margin-top:8px; padding:8px 12px; border:1px solid var(--gold); border-radius:12px; background:rgba(212,160,23,.10); font-size:13px; font-weight:600;}
+.wx-alert{margin-top:8px; padding:9px 12px; border:1px solid var(--gold); border-radius:12px; background:rgba(212,160,23,.10); font-size:13px; font-weight:600; animation:dropIn .45s ease both;}
 #search-count{font-size:12.5px; color:var(--muted); margin-top:7px; font-weight:600;}
 #sheet-meta{text-align:center; color:var(--muted); font-size:12.5px; margin:-6px 0 12px; word-break:break-all;}
 #install-hint{display:flex; gap:10px; align-items:center; margin-top:12px; padding:10px 12px; border:1px dashed var(--gold); border-radius:14px; background:rgba(212,160,23,.07); font-size:13.5px;}
 #install-hint button{margin-left:auto; border:1px solid var(--line); background:var(--panel2); color:var(--text); border-radius:9px; padding:5px 10px; font-weight:700;}
+
+/* ---------- v1.9.0 Starlight round ---------- */
+#stars{position:fixed; inset:0; z-index:0; pointer-events:none;}
+main,.brief,.controls2,footer{position:relative; z-index:1;}
+.aurora i:nth-child(5){width:46vw; height:46vw; background:#7c3aed; opacity:.10; top:26%; right:-12vw; filter:blur(80px); animation:nebulaPulse 11s ease-in-out infinite alternate;}
+.aurora i:nth-child(6){width:38vw; height:38vw; background:#0ea5e9; opacity:.08; bottom:6%; left:14vw; filter:blur(80px); animation:nebulaPulse 14s ease-in-out infinite alternate-reverse;}
+@keyframes nebulaPulse{from{transform:scale(1); opacity:.06;}to{transform:scale(1.18); opacity:.13;}}
+.tile:has(.pill-new){animation:tileIn .45s ease forwards, newGlow 2.8s ease-in-out infinite; animation-delay:calc(var(--i,0)*28ms), .7s;}
+@keyframes newGlow{0%,100%{box-shadow:0 0 0 rgba(249,115,22,0);}50%{box-shadow:0 0 18px rgba(249,115,22,.38);}}
+.search-wrap{transition:box-shadow .25s ease, border-color .25s ease;}
+.search-wrap:focus-within{border-color:var(--emerald); animation:searchGlow 2.2s ease-in-out infinite;}
+@keyframes searchGlow{0%,100%{box-shadow:0 0 8px rgba(249,115,22,.12);}50%{box-shadow:0 0 20px rgba(249,115,22,.35);}}
+@keyframes dropIn{from{opacity:0; transform:translateY(-8px);}to{opacity:1; transform:none;}}
+.reveal.in .section-title{animation:titleIn .55s ease both;}
+@keyframes titleIn{from{opacity:0; transform:translateX(-14px);}to{opacity:1; transform:none;}}
+.chip:active{animation:chipPress .35s ease;}
+@keyframes chipPress{0%{transform:scale(1);}35%{transform:scale(.9);}70%{transform:scale(1.05);}100%{transform:scale(1);}}
 </style>
 </head>
 <body>
 
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="stars" aria-hidden="true"></canvas>
 
 <div id="splash" aria-hidden="true">
   <div class="gem">💎</div>
   <div class="s-title">N8 Command Deck</div>
   <div class="s-bar"><i></i></div>
-  <div class="s-sub" id="splash-ver">Loading your whole world… • v1.8.0</div>
+  <div class="s-sub" id="splash-ver">Loading your whole world… • v1.9.0</div>
   <div class="s-sub" id="splash-count" style="font-size:12px;">91 apps • fleet registry Dec 2, 2026</div>
 </div>
 
@@ -643,6 +661,14 @@ body.shot-mode .weather, body.shot-mode .chips{-webkit-mask-image:none; mask-ima
   <div class="sheet">
     <h3>ℹ️ About — N8 Command Deck Mobile</h3>
     <div class="sub">Version <span id="about-ver">1.7.0</span> • Built December 2, 2026 • The pocket twin of the Dell Command Deck — same <span id="about-count">91</span> tiles, same favorites style, saved on this phone.</div>
+    <div class="mp-sec">✨ New in 1.9.0 — Starlight round</div>
+    <ul class="about-list">
+      <li><b>Weather fixed</b> — the search &amp; filter bar no longer parks itself on top of the weather card; it sticks politely under the header only once you scroll down to it, and the full forecast always shows.</li>
+      <li><b>Starfield</b> — a living night sky behind the deck: twinkling stars, the odd shooting star, and soft violet &amp; sky nebula glows in the aurora.</li>
+      <li><b>NEW tiles glow</b> — freshly added apps pulse with a soft accent glow so they catch your eye.</li>
+      <li><b>Four new animations</b> — the search bar glows while you type, the heads-up &amp; shift lines drop in, section titles slide in, and filter chips bounce when tapped.</li>
+      <li><b>Breathing room</b> — slightly wider spacing between cards, sections and tiles across the deck.</li>
+    </ul>
     <div class="mp-sec">🛠️ New in 1.8.0 — Fleet-24 fix round</div>
     <ul class="about-list">
       <li><b>Exports that land</b> — deck backups save as real files (in the app, straight to Downloads), and the “last backup” date only stamps when a file truly saved</li>
@@ -767,7 +793,7 @@ body.shot-mode .weather, body.shot-mode .chips{-webkit-mask-image:none; mask-ima
 <script>
 'use strict';
 /* ================= N8 Command Deck Mobile v1.2.2 ================= */
-var VERSION = '1.8.0';
+var VERSION = '1.9.0';
 var TILES = [{"category": "Games & Apps", "desc": "Spreadsheet studio — v2.4.1 · presets overhaul", "emoji": "📊", "id": "n8sheetz", "name": "N8Sheetz", "status": "LIVE", "url": "https://qamotech.github.io/n8sheetz/"}, {"category": "Family & School", "desc": "Basketball training app for Ne'ala — jersey #14 · Coach's Plan Editor + printables", "emoji": "🏀", "id": "neala-hoops", "name": "Ne'ala Hoops #14", "status": "LIVE", "url": "https://qamotech.github.io/nball/"}, {"category": "Games & Apps", "desc": "Thanksgiving gift guide — curated seasonal picks", "emoji": "🦃", "id": "xs-christmas", "name": "XS Thanksgiving Gift Guide", "status": "LIVE", "url": "https://qamotech.github.io/xst/"}, {"category": "Games & Apps", "desc": "Kid games hub — 21 games, art studio & activities · Blob Bash live", "emoji": "🕹️", "id": "kidhub-repo", "name": "KidHub", "status": "LIVE", "url": "https://qamotech.github.io/kidhub/"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Neon space shooter — v3.1.0 · Android APK + PC", "emoji": "💎", "id": "gemstorm", "name": "GemStorm — Neon Abyss", "status": "LIVE", "url": "https://qamotech.github.io/gemstorm/"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Play GemStorm in the browser — no install · Web Edition, full 84-upgrade build live", "emoji": "🌐", "id": "gemstorm-web", "name": "GemStorm — Web Edition", "status": "LIVE", "url": "https://qamotech.github.io/gemstorm/play.html"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Alarm app that gets you up — v1.11.0 · APK ramps your real alarm volume", "emoji": "⏰", "id": "getonup", "name": "GetOnUp", "status": "LIVE", "url": "https://qamotech.github.io/getonup/"}, {"added": "2026-12-02", "category": "Games & Apps", "desc": "Cozy farm & village life sim — COMPLETE · no combat, no fail state", "emoji": "🌱", "id": "sproutvale", "name": "Sproutvale", "status": "LIVE", "url": "https://qamotech.github.io/sproutvale/"}, {"added": "2026-12-02", "category": "Games & Apps", "desc": "Family property-trading board game — multiplayer · web + APK", "emoji": "🎲", "id": "1poly", "name": "1poly", "status": "LIVE", "url": "https://onepoly.onrender.com/"}, {"category": "Dev", "desc": "Browser adventure game — cozy island life sim · v1.13.0", "emoji": "🏝️", "id": "puddlewick-repo", "name": "Puddlewick Isle", "status": "LIVE", "url": "https://qamotech.github.io/pi/"}, {"category": "Dev", "desc": "Mentor recordings into practice packs — v1.16.0 · private repo", "emoji": "🎤", "id": "plan-practice", "name": "Plan Practice", "status": "PRIVATE", "url": "https://github.com/qamotech/pp"}, {"category": "Business", "desc": "Amway MyShop — Nathan & Jishawna's shop", "emoji": "🛍️", "id": "cfp-shop", "name": "Clark Essential Solutions — Shop", "status": "LIVE", "url": "https://www.amway.com/myshop/n8andshawna"}, {"category": "Dev", "desc": "All of qamotech's repos, gists and projects", "emoji": "🐙", "id": "github", "name": "GitHub — qamotech", "status": "LIVE", "url": "https://github.com/qamotech"}, {"category": "Dev", "desc": "Deploys and services — 1poly lives here", "emoji": "🚀", "id": "render", "name": "Render Dashboard", "status": "LIVE", "url": "https://dashboard.render.com"}, {"category": "Quick Links", "desc": "Inbox across all accounts", "emoji": "📧", "id": "gmail", "name": "Gmail", "status": "LIVE", "url": "https://mail.google.com"}, {"category": "Quick Links", "desc": "Files, deliverables and the emoji folders", "emoji": "📁", "id": "drive", "name": "Google Drive", "status": "LIVE", "url": "https://drive.google.com"}, {"category": "Quick Links", "desc": "Schedule, LTD sessions and family events", "emoji": "📅", "id": "calendar", "name": "Google Calendar", "status": "LIVE", "url": "https://calendar.google.com"}, {"category": "Quick Links", "desc": "My Drive landing — the 8 emoji folders, files & deliverables", "emoji": "📂", "id": "drive-folders", "name": "Drive — Emoji Folders", "status": "LIVE", "url": "https://drive.google.com/drive/my-drive"}, {"category": "Dev", "desc": "All qamotech repositories in one list", "emoji": "🗂️", "id": "github-repos", "name": "GitHub — Repos Overview", "status": "LIVE", "url": "https://github.com/qamotech?tab=repositories"}, {"category": "Quick Links", "desc": "Watch & subscriptions — channels Nathan follows", "emoji": "▶️", "id": "youtube", "name": "YouTube", "status": "LIVE", "url": "https://www.youtube.com"}, {"category": "Quick Links", "desc": "Web player — Christian hip-hop, G.O.M. & more", "emoji": "🎵", "id": "spotify", "name": "Spotify", "status": "LIVE", "url": "https://open.spotify.com"}, {"category": "Quick Links", "desc": "G.O.M. — Newest playlist on Spotify (Datin, Bizzle & more)", "emoji": "🎧", "id": "spotify-gom", "name": "G.O.M. — Newest 🎵", "status": "LIVE", "url": "https://open.spotify.com/playlist/3p123cyR8FHEGLgRFFCjeU"}, {"category": "Business", "desc": "Books without the bookkeeper — v30.5 · needs-you popup, Vault OCR, Auto-Collect inbox", "emoji": "📒", "id": "n8books", "name": "N8Books", "status": "LIVE", "url": "https://qamotech.github.io/n8books/"}, {"category": "Business", "desc": "Crumb to Coin — turn a baked-goods recipe into a food business", "emoji": "🥐", "id": "c2c", "name": "Crumb2Coin", "status": "LIVE", "url": "https://qamotech.github.io/c2c/"}, {"category": "Business", "desc": "App Monetization Starter Pack — 45 browser apps, one $29 pack", "emoji": "💰", "id": "apppack", "name": "App Pack — $29 Store", "status": "LIVE", "url": "https://qamotech.github.io/apppack/"}, {"category": "Business", "desc": "eSpring water filter landing page — Clark Essential Solutions", "emoji": "💧", "id": "esp", "name": "eSpring — Clark Essential Solutions", "status": "LIVE", "url": "https://qamotech.github.io/esp/"}, {"added": "2026-11-22", "category": "Business", "desc": "Full Amway Home lineup — prices verified, shop via MyShop", "emoji": "🧺", "id": "household-essentials", "name": "Household Essentials", "status": "LIVE", "url": "https://qamotech.github.io/household-essentials/"}, {"added": "2026-11-22", "category": "Business", "desc": "25 printable product sample labels — every QR points to the shop", "emoji": "🖨️", "id": "esp-labels", "name": "eSpring Sample Labels", "status": "LIVE", "url": "https://qamotech.github.io/esp/labels.html"}, {"category": "Business", "desc": "Infinite Growth conversation cards — prospecting deck", "emoji": "🃏", "id": "igcd", "name": "Conversation Deck", "status": "LIVE", "url": "https://qamotech.github.io/igcd/"}, {"category": "Dev", "desc": "QMP — web audio workstation: sequencer, synth, pads & bounce", "emoji": "🎚️", "id": "qmp", "name": "Qamelot Media Studio", "status": "LIVE", "url": "https://qamotech.github.io/QMP/"}, {"category": "Dev", "desc": "React + Web Audio production workstation — repo is missing a source file, so the web app can't build yet; tile lands on the repo until it’s restored", "emoji": "🎹", "id": "qs", "name": "QS Studio", "status": "REPO", "url": "https://github.com/qamotech/qs"}, {"category": "Dev", "desc": "Modular synth & loop studio — sequencing in one page", "emoji": "🌃", "id": "n8loops", "name": "N8 Loops", "status": "LIVE", "url": "https://qamotech.github.io/n8loops/"}, {"category": "Dev", "desc": "The fleet hub — 33 browser tools, games & studios (each one is tiled here too)", "emoji": "🧭", "id": "devdashboard", "name": "DevDashboard", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/"}, {"category": "Dev", "desc": "24 single-file web apps + an in-app index", "emoji": "🧪", "id": "devlab", "name": "DevLab", "status": "LIVE", "url": "https://qamotech.github.io/DevLab/"}, {"category": "Dev", "desc": "Browser CAD & design app with a dark UI", "emoji": "📐", "id": "cadn8", "name": "CADN8", "status": "LIVE", "url": "https://qamotech.github.io/cadn8/"}, {"category": "Dev", "desc": "Browser coding studio — editor, preview & starter templates", "emoji": "⚙️", "id": "coden8r", "name": "CodeN8R", "status": "LIVE", "url": "https://qamotech.github.io/coden8r/"}, {"category": "Dev", "desc": "HTML5 Canvas lab — v2.0 · 12 interactive experiments, rebuilt Nov 21", "emoji": "🖼️", "id": "canvaslab", "name": "CanvasLab", "status": "LIVE", "url": "https://qamotech.github.io/CanvasLab/"}, {"category": "Dev", "desc": "AI memory & context extender — manage, search and reuse context", "emoji": "🧠", "id": "ai-tooly", "name": "AI Tooly", "status": "LIVE", "url": "https://qamotech.github.io/AI_TOOLY/"}, {"category": "Dev", "desc": "AI workshop app — learning, gallery and text-tool workflows", "emoji": "🔧", "id": "aitool1", "name": "AI Tool 1", "status": "LIVE", "url": "https://qamotech.github.io/aitool1/"}, {"category": "Dev", "desc": "Browser workshop for AI concepts, prompting and app ideas", "emoji": "🛠️", "id": "aiws", "name": "AI Workshop", "status": "LIVE", "url": "https://qamotech.github.io/aiws/"}, {"category": "Dev", "desc": "Interactive guide to AI models, deployment and prompt workflows", "emoji": "🌌", "id": "aug", "name": "AI Universe Guide", "status": "LIVE", "url": "https://qamotech.github.io/aug/"}, {"category": "Dev", "desc": "Interactive browser asset hub", "emoji": "🔐", "id": "ccypher", "name": "C Cypher", "status": "LIVE", "url": "https://qamotech.github.io/ccypher/"}, {"category": "Dev", "desc": "Isometric home & structure designer on canvas", "emoji": "🏗️", "id": "ob3d", "name": "OmniBuild 4D", "status": "LIVE", "url": "https://qamotech.github.io/ob3d/"}, {"category": "Business", "desc": "Inventory counter for beverage lots, filled & empty cans", "emoji": "🥫", "id": "calc", "name": "Calc — Lot Counter", "status": "LIVE", "url": "https://qamotech.github.io/calc/"}, {"category": "Business", "desc": "Inventory calculator — source of the EMPTY-can build standards", "emoji": "🔢", "id": "calcun8r", "name": "CalcUN8R", "status": "LIVE", "url": "https://qamotech.github.io/calcun8r/"}, {"category": "Business", "desc": "Pallet counting for the dock — web SW v8 · native widget v1.3.0 · Belle Vie 12/case", "emoji": "📦", "id": "palletscan", "name": "PalletScan", "status": "LIVE", "url": "https://qamotech.github.io/PalletScan/"}, {"category": "Business", "desc": "Fleet & logistics dashboard — shipments, dispatch, routes", "emoji": "🚛", "id": "fr8ordr", "name": "Fr8OrdR", "status": "LIVE", "url": "https://qamotech.github.io/Fr8OrdR/"}, {"category": "Business", "desc": "Paint-record prototype — track properties & paint jobs", "emoji": "🏷️", "id": "painttag", "name": "PaintTag", "status": "LIVE", "url": "https://qamotech.github.io/PaintTag/"}, {"category": "Business", "desc": "Painting services site — Lak's New Perspective Painting LLC", "emoji": "🖌️", "id": "npp", "name": "New Perspective Painting", "status": "LIVE", "url": "https://newperspectivepaint.com/"}, {"category": "Business", "desc": "Natural-hair studio site — services & appointment booking", "emoji": "📍", "id": "lmi", "name": "Loc Me In", "status": "LIVE", "url": "https://locmein.com/"}, {"category": "Business", "desc": "Web design & build portfolio — nonprofit, bookstore & church samples", "emoji": "💼", "id": "web-portfolio", "name": "Web Portfolio", "status": "LIVE", "url": "https://qamotech.github.io/web-portfolio/"}, {"category": "Family & School", "desc": "Magic School Bus science lab — v3.2 · Experiment Journal", "emoji": "🚌", "id": "msb", "name": "MSB Geyser Lab", "status": "LIVE", "url": "https://qamotech.github.io/msb/"}, {"category": "Family & School", "desc": "Reflection planner — family, spiritual life, health & goals", "emoji": "🌱", "id": "cflife", "name": "CF Life Planner", "status": "LIVE", "url": "https://qamotech.github.io/cflife/"}, {"category": "Games & Apps", "desc": "Family pretend-play browser world — home, garden & market", "emoji": "🏡", "id": "wondertown", "name": "Wondertown Stories", "status": "LIVE", "url": "https://qamotech.github.io/wondertown/"}, {"category": "Games & Apps", "desc": "Sega Genesis retro arcade combat racer", "emoji": "🏎️", "id": "ccars", "name": "Combat Cars", "status": "LIVE", "url": "https://qamotech.github.io/ccars/"}, {"category": "Games & Apps", "desc": "Browser runner game — Apocalypse 2040", "emoji": "🏃", "id": "ev", "name": "Evony Runner: Apocalypse 2040", "status": "LIVE", "url": "https://qamotech.github.io/ev/"}, {"category": "Games & Apps", "desc": "Holiday gift picks & guide pages", "emoji": "🎄", "id": "xsc", "name": "XS Christmas Gift Guide", "status": "LIVE", "url": "https://qamotech.github.io/xsc/"}, {"category": "Dev", "desc": "Private Unity project repository", "emoji": "🧱", "id": "3ddomin8", "name": "3D DomiN8", "status": "PRIVATE", "url": "https://github.com/qamotech/3dDomiN8"}, {"category": "Dev", "desc": "Project landing repository — no live site yet", "emoji": "🎯", "id": "initi8", "name": "INiti8", "status": "REPO", "url": "https://github.com/qamotech/INiti8"}, {"category": "Dev", "desc": "Adaptive Cyber Analysis Interface — developer studio", "emoji": "🛡️", "id": "dd-acai", "name": "ACAI — Cyber Analysis Interface", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/acai-adaptive-cyber-analysis-interface.html"}, {"category": "Dev", "desc": "Asset hub — developer studio", "emoji": "🗄️", "id": "dd-asset-hub", "name": "N8 Asset Hub Prime", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8AHubPrime.html"}, {"category": "Games & Apps", "desc": "Neon conversation lab game", "emoji": "💬", "id": "dd-who-road", "name": "WHO//ROAD — Neon Conversation Lab", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/who-road-convo-lab.html"}, {"category": "Games & Apps", "desc": "Panther arena battler", "emoji": "🐆", "id": "dd-blood-gold", "name": "Blood & Gold: Panther Arena", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/blood-and-gold-panther-arena.html"}, {"category": "Business", "desc": "Tactical utility engine for contractor work", "emoji": "🔨", "id": "dd-tool-belt", "name": "Contractor Tool Belt", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/contractor-tool-belt-tactical-utility-engine.html"}, {"category": "Games & Apps", "desc": "Tower defense — Courage Under Fire", "emoji": "🏰", "id": "dd-qtd", "name": "Qamelot Tower Defense", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qtd-courage-under-fire.html"}, {"category": "Dev", "desc": "40 CSS visual effects & demos", "emoji": "🎨", "id": "dd-css-visuals", "name": "CSS Visuals Library (40)", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/css-visuals-library-40.html"}, {"category": "Games & Apps", "desc": "Blob fighter — the Royale build", "emoji": "🫧", "id": "dd-blob-bash", "name": "Blob Bash Royale: Ascension", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/blob-bash-royale.html"}, {"category": "Dev", "desc": "Animation studio hub", "emoji": "🪃", "id": "dd-anim-hub", "name": "N8 Animation Hub", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8AnimHub.html"}, {"category": "Games & Apps", "desc": "Throwing game — Miyagi style", "emoji": "🥷", "id": "dd-miyagi", "name": "Miyagi Throw!", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/MiyagiThrow.html"}, {"category": "Games & Apps", "desc": "Super Arcade Edition conquest game", "emoji": "👑", "id": "dd-conquest", "name": "Qamelot Conquest: Super Arcade", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-conquest-super-arcade-edition.html"}, {"category": "Dev", "desc": "SVG editor & sandbox", "emoji": "✒️", "id": "dd-svg-sandbox", "name": "SVG Sandbox Studio", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/svg-sandbox-studio.html"}, {"category": "Dev", "desc": "Secure push-to-talk link demo", "emoji": "📡", "id": "dd-ecotechcomm", "name": "EcoTechComm — Secure PTT Link", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/ecotechcomm-secure-ptt-link.html"}, {"category": "Family & School", "desc": "Command your day. Build your future.", "emoji": "🏠", "id": "dd-homehub", "name": "HomeHub", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/homehub.html"}, {"category": "Games & Apps", "desc": "Mecha Strike v5", "emoji": "🤖", "id": "dd-mecha", "name": "Mecha Strike: Transformer Protocol", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/mecha-strike.html"}, {"category": "Dev", "desc": "The AI Context Lab", "emoji": "🧬", "id": "dd-lattice", "name": "Lattice — AI Context Lab", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/lattice-a-the-ai-context-lab.html"}, {"category": "Dev", "desc": "Motion & animation library", "emoji": "🎞️", "id": "dd-motion", "name": "Eco-Tech Motion Library", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/eco-tech-motion-library.html"}, {"category": "Games & Apps", "desc": "Neon pong arcade", "emoji": "🏓", "id": "dd-neon-pong", "name": "Neon Pong", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/neon-pong.html"}, {"category": "Family & School", "desc": "Productivity & biorhythm studio", "emoji": "💓", "id": "dd-pulse", "name": "Pulse — Productivity & Biorhythm", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/pulse-productivity-and-biorhythm-studio.html"}, {"category": "Games & Apps", "desc": "Grail Matrix game", "emoji": "🔺", "id": "dd-tri-nexus", "name": "TRI-NEXUS: Grail Matrix", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/tri-nexus-grail-matrix.html"}, {"category": "Family & School", "desc": "Sci-fi math core drills", "emoji": "🧮", "id": "dd-qamomath", "name": "QamoMathCore // SCI-FI_NEXUS", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamomathcore-sci-fi-nexus.html"}, {"category": "Family & School", "desc": "Math core practice", "emoji": "➗", "id": "dd-math-core", "name": "QAMELOT // MATH_CORE", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-math-core.html"}, {"category": "Dev", "desc": "Media component studio page", "emoji": "🎬", "id": "dd-media-comp", "name": "Qamelot Media Component", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-media-2.html"}, {"category": "Dev", "desc": "Forward Flick Edition media page", "emoji": "🎥", "id": "dd-media-flick", "name": "Qamelot Media — Forward Flick", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-media-3.html"}, {"category": "Dev", "desc": "Sprite creation studio", "emoji": "👾", "id": "dd-spriteforge", "name": "SpriteForge Studio", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/spriteforge-studio.html"}, {"category": "Games & Apps", "desc": "Stix Stax Stonz game", "emoji": "🪨", "id": "dd-stix", "name": "Stix Stax Stonz: Cyber Camelot", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/stix-stax-stonz.html"}, {"category": "Dev", "desc": "Task management studio", "emoji": "✅", "id": "dd-task-forge", "name": "Task Forge", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/task-forge.html"}, {"category": "Dev", "desc": "Your browser workbench", "emoji": "🧰", "id": "dd-n8-tools", "name": "N8 Tools", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8-tools.html"}, {"category": "Dev", "desc": "Creative media prompt arcade", "emoji": "✨", "id": "dd-funpromptz", "name": "funPromptz", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/funPromptz.html"}, {"category": "Dev", "desc": "Animated AI webbuilding command deck", "emoji": "📝", "id": "dd-masterprompt", "name": "masterPrompt", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/masterPrompt.html"}];
 var CATS = ['Games & Apps','Business','Dev','Family & School','Quick Links'];
 var LS = { fav:'n8cd.favorites', rec:'n8cd.recents', custom:'n8cd.customTiles', set:'n8cd.settings', wx:'n8cd.weather', note:'n8cd.note', todos:'n8cd.todos', opens:'n8cd.opens', searches:'n8cd.searches' };
@@ -1616,29 +1642,79 @@ function syncTbh(){ var tb = $('topbar'); if (tb) document.documentElement.style
 syncTbh(); addEventListener('resize', syncTbh); addEventListener('load', syncTbh);
 var ctlEl = document.querySelector('.controls');
 if (ctlEl && ctlEl.parentNode){
-  var ctlSpacer = document.createElement('div');
-  ctlSpacer.style.display = 'none';
-  ctlEl.parentNode.insertBefore(ctlSpacer, ctlEl);
-  var pinCheck = function(){
-    if (document.body.classList.contains('shot-mode')){
-      ctlEl.classList.remove('pinned'); ctlSpacer.style.display = 'none'; return;
-    }
+  /* v1.9.0: .controls is position:sticky now — it can never overlap the weather.
+     A 1px sentinel above it only toggles the .stuck glass styling. */
+  var ctlSentinel = document.createElement('div');
+  ctlSentinel.style.height = '1px';
+  ctlSentinel.setAttribute('aria-hidden', 'true');
+  ctlEl.parentNode.insertBefore(ctlSentinel, ctlEl);
+  var stickCheck = function(){
+    if (document.body.classList.contains('shot-mode')){ ctlEl.classList.remove('stuck'); return; }
     var tbh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--tbh'), 10) || 96;
-    var slotTop = ctlSpacer.getBoundingClientRect().top + window.scrollY;
-    if (window.scrollY > slotTop - tbh){
-      if (!ctlEl.classList.contains('pinned')){
-        ctlSpacer.style.height = ctlEl.offsetHeight + 'px';
-        ctlSpacer.style.display = 'block';
-        ctlEl.classList.add('pinned');
-      }
-    } else if (ctlEl.classList.contains('pinned')){
-      ctlEl.classList.remove('pinned'); ctlSpacer.style.display = 'none';
-    }
+    ctlEl.classList.toggle('stuck', ctlSentinel.getBoundingClientRect().top < tbh);
   };
-  addEventListener('scroll', pinCheck, { passive:true });
-  addEventListener('resize', pinCheck);
-  pinCheck();
+  addEventListener('scroll', stickCheck, { passive:true });
+  addEventListener('resize', stickCheck);
+  stickCheck();
 }
+
+/* ---------- Starfield (twinkling stars + shooting stars) ---------- */
+(function(){
+  var cv = document.getElementById('stars'); if (!cv) return;
+  var ctx = cv.getContext('2d'); if (!ctx) return;
+  var W = 0, H = 0, stars = [], meteor = null, nextMeteor = 0, raf = 0, running = true;
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function build(){
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var n = Math.round(Math.min(170, Math.max(80, W * H / 9000)));
+    stars = [];
+    for (var i = 0; i < n; i++){
+      var tint = Math.random();
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: .4 + Math.random() * 1.1,
+        a: .25 + Math.random() * .55, sp: .4 + Math.random() * 1.4, ph: Math.random() * 6.283,
+        c: tint < .72 ? '255,255,255' : (tint < .88 ? '251,191,36' : '147,197,253') });
+    }
+  }
+  function frame(t){
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    var i, s;
+    for (i = 0; i < stars.length; i++){
+      s = stars[i];
+      ctx.globalAlpha = s.a * (.55 + .45 * Math.sin(t * .001 * s.sp + s.ph));
+      ctx.fillStyle = 'rgb(' + s.c + ')';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!meteor && t > nextMeteor){
+      meteor = { x: W * (.25 + Math.random() * .6), y: H * Math.random() * .22, vx: -(5.5 + Math.random() * 3), vy: 3 + Math.random() * 1.6, life: 1 };
+      nextMeteor = t + 6000 + Math.random() * 8000;
+    }
+    if (meteor){
+      var m = meteor, tx = m.x - m.vx * 13, ty = m.y - m.vy * 13;
+      var grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      grad.addColorStop(0, 'rgba(255,255,255,' + (.85 * m.life) + ')');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = grad; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+      m.x += m.vx; m.y += m.vy; m.life -= .016;
+      if (m.life <= 0 || m.x < -120 || m.y > H + 40) meteor = null;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  build();
+  nextMeteor = performance.now() + 3000;
+  raf = requestAnimationFrame(frame);
+  var rzT;
+  addEventListener('resize', function(){ clearTimeout(rzT); rzT = setTimeout(build, 220); });
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden){ running = false; cancelAnimationFrame(raf); }
+    else if (!running){ running = true; raf = requestAnimationFrame(frame); }
+  });
+})();
 var wxEl2 = $('weather');
 if (wxEl2) wxEl2.addEventListener('click', function(){ toast('↻ Refreshing weather…'); loadWeather(); });
 (function(){
