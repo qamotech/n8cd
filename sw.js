@@ -1,17 +1,16 @@
 /* N8 Command Deck Mobile — service worker (offline-first)
-   Bump VERSION whenever the shell changes so phones pick up the new build. */
-const VERSION = 'n8cd-v20';
+   Bump VERSION whenever the shell changes so phones pick up the new build.
+   v21 (v1.11.0): CORE precaches the shell only — the big art (muse.png, the
+   512px icons) runtime-caches on first use via the fetch handler below. */
+const VERSION = 'n8cd-v21';
 const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './favicon.ico',
   './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-64.png',
-  './muse.png',
   './muse-face.png'
 ];
 
