@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#0b1226">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://api.open-meteo.com">
+<link rel="preconnect" href="https://air-quality-api.open-meteo.com">
+<link rel="dns-prefetch" href="https://api.weather.gov">
 <link rel="dns-prefetch" href="https://qamotech.github.io">
 <link rel="dns-prefetch" href="https://onepoly.onrender.com">
 <link rel="preload" as="image" href="muse-face.png">
@@ -478,6 +480,60 @@ body.shot-mode .weather, body.shot-mode .chips{-webkit-mask-image:none; mask-ima
 .pill-new{background:var(--emerald); color:#1a0e02; font-size:9.5px; font-weight:900; padding:2px 6px; border-radius:99px; letter-spacing:.4px;}
 .pill-ver{border:1px solid var(--line); color:var(--muted); font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:99px;}
 .wx-alert{margin-top:8px; padding:9px 12px; border:1px solid var(--gold); border-radius:12px; background:rgba(212,160,23,.10); font-size:13px; font-weight:600; animation:dropIn .45s ease both;}
+/* ---------- Weather detail (v1.12.0) ---------- */
+.weather{scroll-snap-type:x proximity;}
+#wx-now{scroll-snap-align:start;}
+.wx-day{scroll-snap-align:start;}
+.wx-nws{margin-top:8px; padding:9px 12px; border:1px solid #ef4444; border-radius:12px; background:rgba(239,68,68,.13); font-size:13px; font-weight:700; color:#fecaca; animation:dropIn .45s ease both;}
+.wx-nws button{float:right; background:none; border:none; color:#fecaca; font-size:14px; cursor:pointer; padding:0 0 0 10px;}
+.wx-expand{display:block; margin:9px 0 0 auto; padding:6px 13px; border-radius:999px; border:1px solid var(--line);
+  background:rgba(16,185,129,.10); color:var(--gold-bright); font-size:12.5px; font-weight:700; cursor:pointer;}
+.wx-expand:active{transform:scale(.96);}
+.wx-expand .wx-expand-chev{display:inline-block; transition:transform .25s ease;}
+.wx-expand[aria-expanded="true"] .wx-expand-chev{transform:rotate(180deg);}
+.wx-detail{margin-top:10px; padding:13px 13px 11px; border:1px solid var(--line); border-radius:14px;
+  background:linear-gradient(165deg, rgba(249,115,22,.08), rgba(2,6,23,.55) 55%); animation:wxIn .45s ease both;}
+.wx-sec{margin-top:13px;}
+.wx-sec:first-child{margin-top:0;}
+.wx-sec h4{margin:0 0 8px; font-size:12px; letter-spacing:.6px; text-transform:uppercase; color:var(--gold-bright);}
+.wx-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px;}
+.wx-stat{border:1px solid var(--line); border-radius:11px; padding:8px 9px; background:rgba(2,6,23,.45);}
+.wx-stat .wx-k{font-size:10.5px; font-weight:700; letter-spacing:.4px; color:var(--muted); text-transform:uppercase;}
+.wx-stat .wx-v{font-size:15.5px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:2px;}
+.wx-stat .wx-s{font-size:11px; font-weight:600; color:var(--muted); margin-top:1px;}
+.wx-chip{display:inline-block; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; color:#0b1226; vertical-align:1px;}
+.wx-chip.c-good{background:#4ade80;} .wx-chip.c-mod{background:#facc15;} .wx-chip.c-usg{background:#fb923c;}
+.wx-chip.c-bad{background:#f87171;} .wx-chip.c-vbad{background:#c084fc;} .wx-chip.c-haz{background:#b91c1c; color:#fff;}
+.wx-hours{display:flex; gap:7px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; scroll-snap-type:x proximity;}
+.wx-hours::-webkit-scrollbar{display:none;}
+.wx-hcell{flex:0 0 auto; width:56px; scroll-snap-align:start; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:7px 3px; border-radius:10px; background:rgba(16,185,129,.07); text-align:center;}
+.wx-hcell .wx-hh{font-size:10.5px; font-weight:700; color:var(--gold-bright); text-transform:uppercase; white-space:nowrap;}
+.wx-hcell .wx-he{font-size:19px; line-height:1.15;}
+.wx-hcell .wx-ht{font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums;}
+.wx-hcell .wx-hp{font-size:10px; font-weight:600; color:var(--sky); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.wx-hcell.now{border:1px solid var(--gold); background:rgba(212,160,23,.13);}
+.wx-nowpill{font-size:8.5px; font-weight:800; letter-spacing:.5px; background:var(--gold); color:#0b1226; border-radius:999px; padding:0 5px;}
+.wx-astro{display:flex; flex-wrap:wrap; gap:7px 16px; font-size:13px; font-weight:600;}
+.wx-astro b{color:var(--gold-bright);}
+.wx-drows{display:flex; flex-direction:column; gap:6px;}
+.wx-drow{display:flex; align-items:center; gap:9px; padding:7px 9px; border:1px solid var(--line); border-radius:11px;
+  background:rgba(2,6,23,.45); font-size:12.5px; font-variant-numeric:tabular-nums; animation:flipIn .5s cubic-bezier(.2,.8,.3,1.15) both;}
+.wx-drow .wx-dd{flex:0 0 74px; font-weight:800;}
+.wx-drow .wx-de{font-size:19px;}
+.wx-drow .wx-dt{font-weight:800; white-space:nowrap;}
+.wx-drow .wx-dm{color:var(--muted); font-weight:600; font-size:11.5px; line-height:1.5;}
+.wx-acard{border:1px solid #ef4444; border-radius:12px; padding:10px 12px; background:rgba(239,68,68,.12); margin-bottom:8px;}
+.wx-acard .wx-ae{font-weight:800; color:#fca5a5; font-size:14px;}
+.wx-acard .wx-ah{font-size:12.5px; margin-top:3px; line-height:1.5;}
+.wx-acard .wx-am{font-size:11px; color:var(--muted); margin-top:3px; font-weight:600;}
+.wx-acard button{float:right; background:none; border:none; color:#fecaca; font-size:14px; cursor:pointer;}
+.wx-pollen{display:flex; flex-wrap:wrap; gap:7px; font-size:12.5px; font-weight:600;}
+.wx-pollen .wx-pol{border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:rgba(2,6,23,.45);}
+.wx-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:13px; flex-wrap:wrap;}
+.wx-src{font-size:11px; color:var(--muted); font-weight:600;}
+.wx-foot-btns .btn{padding:6px 12px; font-size:12.5px;}
+.wx-none{font-size:12.5px; color:var(--muted); font-weight:600; padding:2px 0;}
 #search-count{font-size:12.5px; color:var(--muted); margin-top:7px; font-weight:600;}
 #sheet-meta{text-align:center; color:var(--muted); font-size:12.5px; margin:-6px 0 12px; word-break:break-all;}
 #install-hint{display:flex; gap:10px; align-items:center; margin-top:12px; padding:10px 12px; border:1px dashed var(--gold); border-radius:14px; background:rgba(212,160,23,.07); font-size:13.5px;}
@@ -567,8 +623,8 @@ footer::before{content:""; position:absolute; top:-1px; left:12px; right:12px; h
   <div class="gem">💎</div>
   <div class="s-title">N8 Command Deck</div>
   <div class="s-bar"><i></i></div>
-  <div class="s-sub" id="splash-ver">Loading your whole world… • v1.10.0</div>
-  <div class="s-sub" id="splash-count" style="font-size:12px;">89 apps • fleet registry Dec 15, 2026</div>
+  <div class="s-sub" id="splash-ver">Loading your whole world… • v1.12.0</div>
+  <div class="s-sub" id="splash-count" style="font-size:12px;">89 apps • fleet registry Dec 26, 2026</div>
 </div>
 
 <header class="topbar" id="topbar">
@@ -594,8 +650,19 @@ footer::before{content:""; position:absolute; top:-1px; left:12px; right:12px; h
       <div class="skel" style="flex:1;min-width:70px;height:64px;"></div>
     </div>
   </div>
+  <div class="wx-nws" id="wx-nws" hidden></div>
   <div class="wx-shift" id="wx-shift" hidden></div>
     <div class="wx-alert" id="wx-alert" hidden></div>
+  <button class="wx-expand" id="wx-expand" type="button" aria-expanded="false" aria-controls="wx-detail">⤢ Full weather <span class="wx-expand-chev" aria-hidden="true">▾</span></button>
+  <div class="wx-detail" id="wx-detail" hidden>
+    <div class="wx-alerts" id="wx-alerts"></div>
+    <div class="wx-sec"><h4>📊 Right now</h4><div class="wx-grid" id="wx-grid"></div></div>
+    <div class="wx-sec"><h4>🕐 Next 24 hours</h4><div class="wx-hours" id="wx-hours"></div></div>
+    <div class="wx-sec"><h4>🌅 Sun &amp; moon</h4><div class="wx-astro" id="wx-astro"></div></div>
+    <div class="wx-sec"><h4>📅 7-day detail</h4><div class="wx-drows" id="wx-drows"></div></div>
+    <div class="wx-sec" id="wx-pollen-sec" hidden><h4>🌸 Pollen</h4><div class="wx-pollen" id="wx-pollen"></div></div>
+    <div class="wx-foot"><span class="wx-src" id="wx-src"></span><span class="wx-foot-btns"><button class="btn" id="wx-copy" type="button">📋 Copy summary</button> <button class="btn" id="wx-refresh2" type="button">↻ Refresh</button></span></div>
+  </div>
 </div>
 
 <section class="brief" id="brief" aria-label="Daily brief">
@@ -676,7 +743,7 @@ footer::before{content:""; position:absolute; top:-1px; left:12px; right:12px; h
     <button class="f-btn" id="share-deck-btn" type="button">📋 Share Deck List</button>
     <button class="f-btn" id="about-btn" type="button">ℹ️ About</button>
   </div>
-  <div>N8 Command Deck Mobile <span id="ver-line">v1.8.0</span> • Same deck as the Dell, pocket edition.<br>
+  <div>N8 Command Deck Mobile <span id="ver-line">v1.12.0</span> • Same deck as the Dell, pocket edition.<br>
   Laptop-only projects can’t be reached from the phone — everything with a live link is here.</div>
 </footer>
 
@@ -703,7 +770,14 @@ footer::before{content:""; position:absolute; top:-1px; left:12px; right:12px; h
 <div class="overlay" id="about-overlay">
   <div class="sheet">
     <h3>ℹ️ About — N8 Command Deck Mobile</h3>
-    <div class="sub">Version <span id="about-ver">1.10.0</span> • Built December 16, 2026 • The pocket twin of the Dell Command Deck — same <span id="about-count">91</span> tiles, same favorites style, saved on this phone.</div>
+    <div class="sub">Version <span id="about-ver">1.12.0</span> • Built December 26, 2026 • The pocket twin of the Dell Command Deck — same <span id="about-count">89</span> tiles, same favorites style, saved on this phone.</div>
+    <div class="mp-sec">🌦️ New in 1.12.0 — Weather, in full + 42 enhancements</div>
+    <ul class="about-list">
+      <li><b>⤢ Full weather</b> — tap “Full weather” under the strip for the whole picture: feels-like, humidity, dew point, pressure with its rising/falling trend, wind with direction &amp; gusts, UV, visibility, air quality and the next 24 hours hour-by-hour.</li>
+      <li><b>⚠️ Real severe-weather alerts</b> — active National Weather Service alerts for Baltimore now banner the deck and open in full in the detail view — no more guessing from a rain percentage.</li>
+      <li><b>🌅 Sun &amp; moon</b> — sunrise, sunset, day length, a “sun sets in…” countdown and tonight's moon phase, all in the detail view; every day in the 7-day detail carries its rain amount, gusts, UV and sun times.</li>
+      <li><b>42 enhancements</b> — fresher weather (auto-refresh when you come back to the deck, fetch timeouts, live “updated … ago”), arrow-key tile navigation, accent-colored browser chrome, calmer toasts, a smarter Daily Brief with the week's extremes, fleet tiles synced to the Dec 26 registry, and the Muse weather tool now speaks AQI, alerts and the next 3 hours.</li>
+    </ul>
     <div class="mp-sec">✨ New in 1.11.0 — Efficiency round</div>
     <ul class="about-list">
       <li><b>Same deck, a fraction of the weight</b> — artwork and icons slimmed hard, and the offline cache now grabs the big art only when you actually open it.</li>
@@ -853,7 +927,7 @@ footer::before{content:""; position:absolute; top:-1px; left:12px; right:12px; h
 'use strict';
 /* ================= N8 Command Deck Mobile v1.2.2 ================= */
 var VERSION = '1.11.0';
-var TILES = [{"category": "Games & Apps", "desc": "Spreadsheet studio — v2.4.1 · presets overhaul", "emoji": "📊", "id": "n8sheetz", "name": "N8Sheetz", "status": "LIVE", "url": "https://qamotech.github.io/n8sheetz/"}, {"category": "Family & School", "desc": "Basketball training app for Ne'ala — jersey #14 · Coach's Plan Editor + printables", "emoji": "🏀", "id": "neala-hoops", "name": "Ne'ala Hoops #14", "status": "LIVE", "url": "https://qamotech.github.io/nball/"}, {"category": "Games & Apps", "desc": "Thanksgiving gift guide — curated seasonal picks", "emoji": "🦃", "id": "xs-christmas", "name": "XS Thanksgiving Gift Guide", "status": "LIVE", "url": "https://qamotech.github.io/xst/"}, {"category": "Games & Apps", "desc": "Kid games hub — 21 games, art studio & activities · Blob Bash live", "emoji": "🕹️", "id": "kidhub-repo", "name": "KidHub", "status": "LIVE", "url": "https://qamotech.github.io/kidhub/"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Neon space shooter — v3.1.0 · Android APK + PC", "emoji": "💎", "id": "gemstorm", "name": "GemStorm — Neon Abyss", "status": "LIVE", "url": "https://qamotech.github.io/gemstorm/"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Play GemStorm in the browser — no install · Web Edition, full 84-upgrade build live", "emoji": "🌐", "id": "gemstorm-web", "name": "GemStorm — Web Edition", "status": "LIVE", "url": "https://qamotech.github.io/gemstorm/play.html"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Alarm app that gets you up — v1.11.0 · APK ramps your real alarm volume", "emoji": "⏰", "id": "getonup", "name": "GetOnUp", "status": "LIVE", "url": "https://qamotech.github.io/getonup/"}, {"added": "2026-12-02", "category": "Games & Apps", "desc": "Cozy farm & village life sim — COMPLETE · no combat, no fail state", "emoji": "🌱", "id": "sproutvale", "name": "Sproutvale", "status": "LIVE", "url": "https://qamotech.github.io/sproutvale/"}, {"added": "2026-12-02", "category": "Games & Apps", "desc": "Family property-trading board game — multiplayer · web + APK", "emoji": "🎲", "id": "1poly", "name": "1poly", "status": "LIVE", "url": "https://onepoly.onrender.com/"}, {"category": "Dev", "desc": "Browser adventure game — cozy island life sim · v1.13.0", "emoji": "🏝️", "id": "puddlewick-repo", "name": "Puddlewick Isle", "status": "LIVE", "url": "https://qamotech.github.io/pi/"}, {"category": "Dev", "desc": "Mentor recordings into practice packs — v1.16.0 · private repo", "emoji": "🎤", "id": "plan-practice", "name": "Plan Practice", "status": "PRIVATE", "url": "https://github.com/qamotech/pp"}, {"category": "Business", "desc": "Amway MyShop — Nathan & Jishawna's shop", "emoji": "🛍️", "id": "cfp-shop", "name": "Clark Essential Solutions — Shop", "status": "LIVE", "url": "https://www.amway.com/myshop/n8andshawna"}, {"category": "Dev", "desc": "All of qamotech's repos, gists and projects", "emoji": "🐙", "id": "github", "name": "GitHub — qamotech", "status": "LIVE", "url": "https://github.com/qamotech"}, {"category": "Dev", "desc": "Deploys and services — 1poly lives here", "emoji": "🚀", "id": "render", "name": "Render Dashboard", "status": "LIVE", "url": "https://dashboard.render.com"}, {"category": "Quick Links", "desc": "Inbox across all accounts", "emoji": "📧", "id": "gmail", "name": "Gmail", "status": "LIVE", "url": "https://mail.google.com"}, {"category": "Quick Links", "desc": "Files, deliverables and the emoji folders", "emoji": "📁", "id": "drive", "name": "Google Drive", "status": "LIVE", "url": "https://drive.google.com"}, {"category": "Quick Links", "desc": "Schedule, LTD sessions and family events", "emoji": "📅", "id": "calendar", "name": "Google Calendar", "status": "LIVE", "url": "https://calendar.google.com"}, {"category": "Quick Links", "desc": "My Drive landing — the 8 emoji folders, files & deliverables", "emoji": "📂", "id": "drive-folders", "name": "Drive — Emoji Folders", "status": "LIVE", "url": "https://drive.google.com/drive/my-drive"}, {"category": "Dev", "desc": "All qamotech repositories in one list", "emoji": "🗂️", "id": "github-repos", "name": "GitHub — Repos Overview", "status": "LIVE", "url": "https://github.com/qamotech?tab=repositories"}, {"category": "Quick Links", "desc": "Watch & subscriptions — channels Nathan follows", "emoji": "▶️", "id": "youtube", "name": "YouTube", "status": "LIVE", "url": "https://www.youtube.com"}, {"category": "Quick Links", "desc": "Web player — Christian hip-hop, G.O.M. & more", "emoji": "🎵", "id": "spotify", "name": "Spotify", "status": "LIVE", "url": "https://open.spotify.com"}, {"category": "Quick Links", "desc": "G.O.M. — Newest playlist on Spotify (Datin, Bizzle & more)", "emoji": "🎧", "id": "spotify-gom", "name": "G.O.M. — Newest 🎵", "status": "LIVE", "url": "https://open.spotify.com/playlist/3p123cyR8FHEGLgRFFCjeU"}, {"category": "Business", "desc": "Books without the bookkeeper — v30.5 · needs-you popup, Vault OCR, Auto-Collect inbox", "emoji": "📒", "id": "n8books", "name": "N8Books", "status": "LIVE", "url": "https://qamotech.github.io/n8books/"}, {"category": "Business", "desc": "Crumb to Coin — turn a baked-goods recipe into a food business", "emoji": "🥐", "id": "c2c", "name": "Crumb2Coin", "status": "LIVE", "url": "https://qamotech.github.io/c2c/"}, {"category": "Business", "desc": "App Monetization Starter Pack — 45 browser apps, one $29 pack", "emoji": "💰", "id": "apppack", "name": "App Pack — $29 Store", "status": "LIVE", "url": "https://qamotech.github.io/apppack/"}, {"category": "Business", "desc": "eSpring water filter landing page — Clark Essential Solutions", "emoji": "💧", "id": "esp", "name": "eSpring — Clark Essential Solutions", "status": "LIVE", "url": "https://qamotech.github.io/esp/"}, {"added": "2026-11-22", "category": "Business", "desc": "Full Amway Home lineup — prices verified, shop via MyShop", "emoji": "🧺", "id": "household-essentials", "name": "Household Essentials", "status": "LIVE", "url": "https://qamotech.github.io/household-essentials/"}, {"added": "2026-11-22", "category": "Business", "desc": "25 printable product sample labels — every QR points to the shop", "emoji": "🖨️", "id": "esp-labels", "name": "eSpring Sample Labels", "status": "LIVE", "url": "https://qamotech.github.io/esp/labels.html"}, {"category": "Business", "desc": "Infinite Growth conversation cards — prospecting deck", "emoji": "🃏", "id": "igcd", "name": "Conversation Deck", "status": "LIVE", "url": "https://qamotech.github.io/igcd/"}, {"category": "Dev", "desc": "QMP — web audio workstation: sequencer, synth, pads & bounce", "emoji": "🎚️", "id": "qmp", "name": "Qamelot Media Studio", "status": "LIVE", "url": "https://qamotech.github.io/QMP/"}, {"category": "Dev", "desc": "React + Web Audio production workstation — repo is missing a source file, so the web app can't build yet; tile lands on the repo until it’s restored", "emoji": "🎹", "id": "qs", "name": "QS Studio", "status": "REPO", "url": "https://github.com/qamotech/qs"}, {"category": "Dev", "desc": "Modular synth & loop studio — sequencing in one page", "emoji": "🌃", "id": "n8loops", "name": "N8 Loops", "status": "LIVE", "url": "https://qamotech.github.io/n8loops/"}, {"category": "Dev", "desc": "The fleet hub — 33 browser tools, games & studios (each one is tiled here too)", "emoji": "🧭", "id": "devdashboard", "name": "DevDashboard", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/"}, {"category": "Dev", "desc": "24 single-file web apps + an in-app index", "emoji": "🧪", "id": "devlab", "name": "DevLab", "status": "LIVE", "url": "https://qamotech.github.io/DevLab/"}, {"category": "Dev", "desc": "Browser CAD & design app with a dark UI", "emoji": "📐", "id": "cadn8", "name": "CADN8", "status": "LIVE", "url": "https://qamotech.github.io/cadn8/"}, {"category": "Dev", "desc": "Browser coding studio — editor, preview & starter templates", "emoji": "⚙️", "id": "coden8r", "name": "CodeN8R", "status": "LIVE", "url": "https://qamotech.github.io/coden8r/"}, {"category": "Dev", "desc": "HTML5 Canvas lab — v2.0 · 12 interactive experiments, rebuilt Nov 21", "emoji": "🖼️", "id": "canvaslab", "name": "CanvasLab", "status": "LIVE", "url": "https://qamotech.github.io/CanvasLab/"}, {"category": "Dev", "desc": "AI memory & context extender — manage, search and reuse context", "emoji": "🧠", "id": "ai-tooly", "name": "AI Tooly", "status": "LIVE", "url": "https://qamotech.github.io/AI_TOOLY/"}, {"category": "Dev", "desc": "AI workshop app — learning, gallery and text-tool workflows", "emoji": "🔧", "id": "aitool1", "name": "AI Tool 1", "status": "LIVE", "url": "https://qamotech.github.io/aitool1/"}, {"category": "Dev", "desc": "Browser workshop for AI concepts, prompting and app ideas", "emoji": "🛠️", "id": "aiws", "name": "AI Workshop", "status": "LIVE", "url": "https://qamotech.github.io/aiws/"}, {"category": "Dev", "desc": "Interactive guide to AI models, deployment and prompt workflows", "emoji": "🌌", "id": "aug", "name": "AI Universe Guide", "status": "LIVE", "url": "https://qamotech.github.io/aug/"}, {"category": "Dev", "desc": "Interactive browser asset hub", "emoji": "🔐", "id": "ccypher", "name": "C Cypher", "status": "LIVE", "url": "https://qamotech.github.io/ccypher/"}, {"category": "Dev", "desc": "Isometric home & structure designer on canvas", "emoji": "🏗️", "id": "ob3d", "name": "OmniBuild 4D", "status": "LIVE", "url": "https://qamotech.github.io/ob3d/"}, {"category": "Business", "desc": "Inventory counter for beverage lots, filled & empty cans", "emoji": "🥫", "id": "calc", "name": "Calc — Lot Counter", "status": "LIVE", "url": "https://qamotech.github.io/calc/"}, {"category": "Business", "desc": "Inventory calculator — source of the EMPTY-can build standards", "emoji": "🔢", "id": "calcun8r", "name": "CalcUN8R", "status": "LIVE", "url": "https://qamotech.github.io/calcun8r/"}, {"category": "Business", "desc": "Pallet counting for the dock — web SW v8 · native widget v1.4.0 · Belle Vie 12/case", "emoji": "📦", "id": "palletscan", "name": "PalletScan", "status": "LIVE", "url": "https://qamotech.github.io/PalletScan/"}, {"category": "Business", "desc": "Fleet & logistics dashboard — shipments, dispatch, routes", "emoji": "🚛", "id": "fr8ordr", "name": "Fr8OrdR", "status": "LIVE", "url": "https://qamotech.github.io/Fr8OrdR/"}, {"category": "Business", "desc": "Paint-record prototype — track properties & paint jobs", "emoji": "🏷️", "id": "painttag", "name": "PaintTag", "status": "LIVE", "url": "https://qamotech.github.io/PaintTag/"}, {"category": "Business", "desc": "Painting services site — Lak's New Perspective Painting LLC", "emoji": "🖌️", "id": "npp", "name": "New Perspective Painting", "status": "LIVE", "url": "https://newperspectivepaint.com/"}, {"category": "Business", "desc": "Natural-hair studio site — services & appointment booking", "emoji": "📍", "id": "lmi", "name": "Loc Me In", "status": "LIVE", "url": "https://locmein.com/"}, {"category": "Business", "desc": "Web design & build portfolio — nonprofit, bookstore & church samples", "emoji": "💼", "id": "web-portfolio", "name": "Web Portfolio", "status": "LIVE", "url": "https://qamotech.github.io/web-portfolio/"}, {"category": "Family & School", "desc": "Magic School Bus science lab — v3.2 · Experiment Journal", "emoji": "🚌", "id": "msb", "name": "MSB Geyser Lab", "status": "LIVE", "url": "https://qamotech.github.io/msb/"}, {"category": "Family & School", "desc": "Reflection planner — family, spiritual life, health & goals", "emoji": "🌱", "id": "cflife", "name": "CF Life Planner", "status": "LIVE", "url": "https://qamotech.github.io/cflife/"}, {"category": "Games & Apps", "desc": "Family pretend-play browser world — home, garden & market", "emoji": "🏡", "id": "wondertown", "name": "Wondertown Stories", "status": "LIVE", "url": "https://qamotech.github.io/wondertown/"}, {"category": "Games & Apps", "desc": "Sega Genesis retro arcade combat racer", "emoji": "🏎️", "id": "ccars", "name": "Combat Cars", "status": "LIVE", "url": "https://qamotech.github.io/ccars/"}, {"category": "Games & Apps", "desc": "Browser runner game — Apocalypse 2040", "emoji": "🏃", "id": "ev", "name": "Evony Runner: Apocalypse 2040", "status": "LIVE", "url": "https://qamotech.github.io/ev/"}, {"category": "Games & Apps", "desc": "Holiday gift picks & guide pages", "emoji": "🎄", "id": "xsc", "name": "XS Christmas Gift Guide", "status": "LIVE", "url": "https://qamotech.github.io/xsc/"}, {"category": "Dev", "desc": "Private Unity project repository", "emoji": "🧱", "id": "3ddomin8", "name": "3D DomiN8", "status": "PRIVATE", "url": "https://github.com/qamotech/3dDomiN8"}, {"category": "Dev", "desc": "Project landing repository — no live site yet", "emoji": "🎯", "id": "initi8", "name": "INiti8", "status": "REPO", "url": "https://github.com/qamotech/INiti8"}, {"category": "Dev", "desc": "Adaptive Cyber Analysis Interface — developer studio", "emoji": "🛡️", "id": "dd-acai", "name": "ACAI — Cyber Analysis Interface", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/acai-adaptive-cyber-analysis-interface.html"}, {"category": "Dev", "desc": "Asset hub — developer studio", "emoji": "🗄️", "id": "dd-asset-hub", "name": "N8 Asset Hub Prime", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8AHubPrime.html"}, {"category": "Games & Apps", "desc": "Neon conversation lab game", "emoji": "💬", "id": "dd-who-road", "name": "WHO//ROAD — Neon Conversation Lab", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/who-road-convo-lab.html"}, {"category": "Games & Apps", "desc": "Panther arena battler", "emoji": "🐆", "id": "dd-blood-gold", "name": "Blood & Gold: Panther Arena", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/blood-and-gold-panther-arena.html"}, {"category": "Business", "desc": "Tactical utility engine for contractor work", "emoji": "🔨", "id": "dd-tool-belt", "name": "Contractor Tool Belt", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/contractor-tool-belt-tactical-utility-engine.html"}, {"category": "Games & Apps", "desc": "Tower defense — Courage Under Fire", "emoji": "🏰", "id": "dd-qtd", "name": "Qamelot Tower Defense", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qtd-courage-under-fire.html"}, {"category": "Dev", "desc": "40 CSS visual effects & demos", "emoji": "🎨", "id": "dd-css-visuals", "name": "CSS Visuals Library (40)", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/css-visuals-library-40.html"}, {"category": "Games & Apps", "desc": "Blob fighter — the Royale build", "emoji": "🫧", "id": "dd-blob-bash", "name": "Blob Bash Royale: Ascension", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/blob-bash-royale.html"}, {"category": "Dev", "desc": "Animation studio hub", "emoji": "🪃", "id": "dd-anim-hub", "name": "N8 Animation Hub", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8AnimHub.html"}, {"category": "Games & Apps", "desc": "Throwing game — Miyagi style", "emoji": "🥷", "id": "dd-miyagi", "name": "Miyagi Throw!", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/MiyagiThrow.html"}, {"category": "Games & Apps", "desc": "Super Arcade Edition conquest game", "emoji": "👑", "id": "dd-conquest", "name": "Qamelot Conquest: Super Arcade", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-conquest-super-arcade-edition.html"}, {"category": "Dev", "desc": "SVG editor & sandbox", "emoji": "✒️", "id": "dd-svg-sandbox", "name": "SVG Sandbox Studio", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/svg-sandbox-studio.html"}, {"category": "Dev", "desc": "Secure push-to-talk link demo", "emoji": "📡", "id": "dd-ecotechcomm", "name": "EcoTechComm — Secure PTT Link", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/ecotechcomm-secure-ptt-link.html"}, {"category": "Family & School", "desc": "Command your day. Build your future.", "emoji": "🏠", "id": "dd-homehub", "name": "HomeHub", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/homehub.html"}, {"category": "Games & Apps", "desc": "Mecha Strike v5", "emoji": "🤖", "id": "dd-mecha", "name": "Mecha Strike: Transformer Protocol", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/mecha-strike.html"}, {"category": "Dev", "desc": "The AI Context Lab", "emoji": "🧬", "id": "dd-lattice", "name": "Lattice — AI Context Lab", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/lattice-a-the-ai-context-lab.html"}, {"category": "Dev", "desc": "Motion & animation library", "emoji": "🎞️", "id": "dd-motion", "name": "Eco-Tech Motion Library", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/eco-tech-motion-library.html"}, {"category": "Games & Apps", "desc": "Neon pong arcade", "emoji": "🏓", "id": "dd-neon-pong", "name": "Neon Pong", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/neon-pong.html"}, {"category": "Family & School", "desc": "Productivity & biorhythm studio", "emoji": "💓", "id": "dd-pulse", "name": "Pulse — Productivity & Biorhythm", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/pulse-productivity-and-biorhythm-studio.html"}, {"category": "Games & Apps", "desc": "Grail Matrix game", "emoji": "🔺", "id": "dd-tri-nexus", "name": "TRI-NEXUS: Grail Matrix", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/tri-nexus-grail-matrix.html"}, {"category": "Family & School", "desc": "Sci-fi math core drills", "emoji": "🧮", "id": "dd-qamomath", "name": "QamoMathCore // SCI-FI_NEXUS", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamomathcore-sci-fi-nexus.html"}, {"category": "Family & School", "desc": "Math core practice", "emoji": "➗", "id": "dd-math-core", "name": "QAMELOT // MATH_CORE", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-math-core.html"}, {"category": "Dev", "desc": "Media component studio page", "emoji": "🎬", "id": "dd-media-comp", "name": "Qamelot Media Component", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-media-2.html"}, {"category": "Dev", "desc": "Forward Flick Edition media page", "emoji": "🎥", "id": "dd-media-flick", "name": "Qamelot Media — Forward Flick", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-media-3.html"}, {"category": "Dev", "desc": "Sprite creation studio", "emoji": "👾", "id": "dd-spriteforge", "name": "SpriteForge Studio", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/spriteforge-studio.html"}, {"category": "Games & Apps", "desc": "Stix Stax Stonz game", "emoji": "🪨", "id": "dd-stix", "name": "Stix Stax Stonz: Cyber Camelot", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/stix-stax-stonz.html"}, {"category": "Dev", "desc": "Task management studio", "emoji": "✅", "id": "dd-task-forge", "name": "Task Forge", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/task-forge.html"}, {"category": "Dev", "desc": "Your browser workbench", "emoji": "🧰", "id": "dd-n8-tools", "name": "N8 Tools", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8-tools.html"}, {"category": "Dev", "desc": "Creative media prompt arcade", "emoji": "✨", "id": "dd-funpromptz", "name": "funPromptz", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/funPromptz.html"}, {"category": "Dev", "desc": "Animated AI webbuilding command deck", "emoji": "📝", "id": "dd-masterprompt", "name": "masterPrompt", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/masterPrompt.html"}];
+var TILES = [{"category": "Games & Apps", "desc": "Spreadsheet studio — v2.4.1 · presets overhaul", "emoji": "📊", "id": "n8sheetz", "name": "N8Sheetz", "status": "LIVE", "url": "https://qamotech.github.io/n8sheetz/"}, {"category": "Family & School", "desc": "Basketball training app for Ne'ala — jersey #14 · Coach's Plan Editor + printables", "emoji": "🏀", "id": "neala-hoops", "name": "Ne'ala Hoops #14", "status": "LIVE", "url": "https://qamotech.github.io/nball/"}, {"category": "Games & Apps", "desc": "Thanksgiving gift guide — curated seasonal picks", "emoji": "🦃", "id": "xs-christmas", "name": "XS Thanksgiving Gift Guide", "status": "LIVE", "url": "https://qamotech.github.io/xst/"}, {"category": "Games & Apps", "desc": "Kid games hub — 21 games, art studio & activities · Blob Bash live", "emoji": "🕹️", "id": "kidhub-repo", "name": "KidHub", "status": "LIVE", "url": "https://qamotech.github.io/kidhub/"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Neon space shooter — v3.2.0 · Android APK + PC", "emoji": "💎", "id": "gemstorm", "name": "GemStorm — Neon Abyss", "status": "LIVE", "url": "https://qamotech.github.io/gemstorm/"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Play GemStorm in the browser — no install · Web Edition, full 84-upgrade build live", "emoji": "🌐", "id": "gemstorm-web", "name": "GemStorm — Web Edition", "status": "LIVE", "url": "https://qamotech.github.io/gemstorm/play.html"}, {"added": "2026-11-22", "category": "Games & Apps", "desc": "Alarm app that gets you up — v1.11.0 · APK ramps your real alarm volume", "emoji": "⏰", "id": "getonup", "name": "GetOnUp", "status": "LIVE", "url": "https://qamotech.github.io/getonup/"}, {"added": "2026-12-02", "category": "Games & Apps", "desc": "Cozy farm & village life sim — COMPLETE · no combat, no fail state", "emoji": "🌱", "id": "sproutvale", "name": "Sproutvale", "status": "LIVE", "url": "https://qamotech.github.io/sproutvale/"}, {"added": "2026-12-02", "category": "Games & Apps", "desc": "Family property-trading board game — multiplayer · web + APK", "emoji": "🎲", "id": "1poly", "name": "1poly", "status": "LIVE", "url": "https://onepoly.onrender.com/"}, {"category": "Dev", "desc": "Browser adventure game — cozy island life sim · v1.13.1", "emoji": "🏝️", "id": "puddlewick-repo", "name": "Puddlewick Isle", "status": "LIVE", "url": "https://qamotech.github.io/pi/"}, {"category": "Dev", "desc": "Mentor recordings into practice packs — v1.16.0 · private repo", "emoji": "🎤", "id": "plan-practice", "name": "Plan Practice", "status": "PRIVATE", "url": "https://github.com/qamotech/pp"}, {"category": "Business", "desc": "Amway MyShop — Nathan & Jishawna's shop", "emoji": "🛍️", "id": "cfp-shop", "name": "Clark Essential Solutions — Shop", "status": "LIVE", "url": "https://www.amway.com/myshop/n8andshawna"}, {"category": "Dev", "desc": "All of qamotech's repos, gists and projects", "emoji": "🐙", "id": "github", "name": "GitHub — qamotech", "status": "LIVE", "url": "https://github.com/qamotech"}, {"category": "Dev", "desc": "Deploys and services — 1poly lives here", "emoji": "🚀", "id": "render", "name": "Render Dashboard", "status": "LIVE", "url": "https://dashboard.render.com"}, {"category": "Quick Links", "desc": "Inbox across all accounts", "emoji": "📧", "id": "gmail", "name": "Gmail", "status": "LIVE", "url": "https://mail.google.com"}, {"category": "Quick Links", "desc": "Files, deliverables and the emoji folders", "emoji": "📁", "id": "drive", "name": "Google Drive", "status": "LIVE", "url": "https://drive.google.com"}, {"category": "Quick Links", "desc": "Schedule, LTD sessions and family events", "emoji": "📅", "id": "calendar", "name": "Google Calendar", "status": "LIVE", "url": "https://calendar.google.com"}, {"category": "Quick Links", "desc": "My Drive landing — the 8 emoji folders, files & deliverables", "emoji": "📂", "id": "drive-folders", "name": "Drive — Emoji Folders", "status": "LIVE", "url": "https://drive.google.com/drive/my-drive"}, {"category": "Dev", "desc": "All qamotech repositories in one list", "emoji": "🗂️", "id": "github-repos", "name": "GitHub — Repos Overview", "status": "LIVE", "url": "https://github.com/qamotech?tab=repositories"}, {"category": "Quick Links", "desc": "Watch & subscriptions — channels Nathan follows", "emoji": "▶️", "id": "youtube", "name": "YouTube", "status": "LIVE", "url": "https://www.youtube.com"}, {"category": "Quick Links", "desc": "Web player — Christian hip-hop, G.O.M. & more", "emoji": "🎵", "id": "spotify", "name": "Spotify", "status": "LIVE", "url": "https://open.spotify.com"}, {"category": "Quick Links", "desc": "G.O.M. — Newest playlist on Spotify (Datin, Bizzle & more)", "emoji": "🎧", "id": "spotify-gom", "name": "G.O.M. — Newest 🎵", "status": "LIVE", "url": "https://open.spotify.com/playlist/3p123cyR8FHEGLgRFFCjeU"}, {"category": "Business", "desc": "Books without the bookkeeper — v30.7 · needs-you popup, Vault OCR, Auto-Collect inbox", "emoji": "📒", "id": "n8books", "name": "N8Books", "status": "LIVE", "url": "https://qamotech.github.io/n8books/"}, {"category": "Business", "desc": "Crumb to Coin — turn a baked-goods recipe into a food business", "emoji": "🥐", "id": "c2c", "name": "Crumb2Coin", "status": "LIVE", "url": "https://qamotech.github.io/c2c/"}, {"category": "Business", "desc": "App Monetization Starter Pack — 45 browser apps, one $29 pack", "emoji": "💰", "id": "apppack", "name": "App Pack — $29 Store", "status": "LIVE", "url": "https://qamotech.github.io/apppack/"}, {"category": "Business", "desc": "eSpring water filter landing page — Clark Essential Solutions", "emoji": "💧", "id": "esp", "name": "eSpring — Clark Essential Solutions", "status": "LIVE", "url": "https://qamotech.github.io/esp/"}, {"added": "2026-11-22", "category": "Business", "desc": "Full Amway Home lineup — prices verified, shop via MyShop", "emoji": "🧺", "id": "household-essentials", "name": "Household Essentials", "status": "LIVE", "url": "https://qamotech.github.io/household-essentials/"}, {"added": "2026-11-22", "category": "Business", "desc": "25 printable product sample labels — every QR points to the shop", "emoji": "🖨️", "id": "esp-labels", "name": "eSpring Sample Labels", "status": "LIVE", "url": "https://qamotech.github.io/esp/labels.html"}, {"category": "Business", "desc": "Infinite Growth conversation cards — prospecting deck", "emoji": "🃏", "id": "igcd", "name": "Conversation Deck", "status": "LIVE", "url": "https://qamotech.github.io/igcd/"}, {"category": "Dev", "desc": "QMP — web audio workstation: sequencer, synth, pads & bounce", "emoji": "🎚️", "id": "qmp", "name": "Qamelot Media Studio", "status": "LIVE", "url": "https://qamotech.github.io/QMP/"}, {"category": "Dev", "desc": "React + Web Audio production workstation — repo is missing a source file, so the web app can't build yet; tile lands on the repo until it’s restored", "emoji": "🎹", "id": "qs", "name": "QS Studio", "status": "REPO", "url": "https://github.com/qamotech/qs"}, {"category": "Dev", "desc": "Modular synth & loop studio — sequencing in one page", "emoji": "🌃", "id": "n8loops", "name": "N8 Loops", "status": "LIVE", "url": "https://qamotech.github.io/n8loops/"}, {"category": "Dev", "desc": "The fleet hub — 33 browser tools, games & studios (each one is tiled here too)", "emoji": "🧭", "id": "devdashboard", "name": "DevDashboard", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/"}, {"category": "Dev", "desc": "24 single-file web apps + an in-app index", "emoji": "🧪", "id": "devlab", "name": "DevLab", "status": "LIVE", "url": "https://qamotech.github.io/DevLab/"}, {"category": "Dev", "desc": "Browser CAD & design app with a dark UI", "emoji": "📐", "id": "cadn8", "name": "CADN8", "status": "LIVE", "url": "https://qamotech.github.io/cadn8/"}, {"category": "Dev", "desc": "Browser coding studio — editor, preview & starter templates", "emoji": "⚙️", "id": "coden8r", "name": "CodeN8R", "status": "LIVE", "url": "https://qamotech.github.io/coden8r/"}, {"category": "Dev", "desc": "HTML5 Canvas lab — v2.0 · 12 interactive experiments, rebuilt Nov 21", "emoji": "🖼️", "id": "canvaslab", "name": "CanvasLab", "status": "LIVE", "url": "https://qamotech.github.io/CanvasLab/"}, {"category": "Dev", "desc": "AI memory & context extender — manage, search and reuse context", "emoji": "🧠", "id": "ai-tooly", "name": "AI Tooly", "status": "LIVE", "url": "https://qamotech.github.io/AI_TOOLY/"}, {"category": "Dev", "desc": "AI workshop app — learning, gallery and text-tool workflows", "emoji": "🔧", "id": "aitool1", "name": "AI Tool 1", "status": "LIVE", "url": "https://qamotech.github.io/aitool1/"}, {"category": "Dev", "desc": "Browser workshop for AI concepts, prompting and app ideas", "emoji": "🛠️", "id": "aiws", "name": "AI Workshop", "status": "LIVE", "url": "https://qamotech.github.io/aiws/"}, {"category": "Dev", "desc": "Interactive guide to AI models, deployment and prompt workflows", "emoji": "🌌", "id": "aug", "name": "AI Universe Guide", "status": "LIVE", "url": "https://qamotech.github.io/aug/"}, {"category": "Dev", "desc": "Interactive browser asset hub", "emoji": "🔐", "id": "ccypher", "name": "C Cypher", "status": "LIVE", "url": "https://qamotech.github.io/ccypher/"}, {"category": "Dev", "desc": "Isometric home & structure designer on canvas", "emoji": "🏗️", "id": "ob3d", "name": "OmniBuild 4D", "status": "LIVE", "url": "https://qamotech.github.io/ob3d/"}, {"category": "Business", "desc": "Inventory counter for beverage lots, filled & empty cans", "emoji": "🥫", "id": "calc", "name": "Calc — Lot Counter", "status": "LIVE", "url": "https://qamotech.github.io/calc/"}, {"category": "Business", "desc": "Inventory calculator — source of the EMPTY-can build standards", "emoji": "🔢", "id": "calcun8r", "name": "CalcUN8R", "status": "LIVE", "url": "https://qamotech.github.io/calcun8r/"}, {"category": "Business", "desc": "Pallet counting for the dock — web SW v8 · native widget v1.5.0 · Belle Vie 12/case", "emoji": "📦", "id": "palletscan", "name": "PalletScan", "status": "LIVE", "url": "https://qamotech.github.io/PalletScan/"}, {"category": "Business", "desc": "Fleet & logistics dashboard — shipments, dispatch, routes", "emoji": "🚛", "id": "fr8ordr", "name": "Fr8OrdR", "status": "LIVE", "url": "https://qamotech.github.io/Fr8OrdR/"}, {"category": "Business", "desc": "Paint-record prototype — track properties & paint jobs", "emoji": "🏷️", "id": "painttag", "name": "PaintTag", "status": "LIVE", "url": "https://qamotech.github.io/PaintTag/"}, {"category": "Business", "desc": "Painting services site — Lak's New Perspective Painting LLC", "emoji": "🖌️", "id": "npp", "name": "New Perspective Painting", "status": "LIVE", "url": "https://newperspectivepaint.com/"}, {"category": "Business", "desc": "Natural-hair studio site — services & appointment booking", "emoji": "📍", "id": "lmi", "name": "Loc Me In", "status": "LIVE", "url": "https://locmein.com/"}, {"category": "Business", "desc": "Web design & build portfolio — nonprofit, bookstore & church samples", "emoji": "💼", "id": "web-portfolio", "name": "Web Portfolio", "status": "LIVE", "url": "https://qamotech.github.io/web-portfolio/"}, {"category": "Family & School", "desc": "Magic School Bus science lab — v3.2 · Experiment Journal", "emoji": "🚌", "id": "msb", "name": "MSB Geyser Lab", "status": "LIVE", "url": "https://qamotech.github.io/msb/"}, {"category": "Family & School", "desc": "Reflection planner — family, spiritual life, health & goals", "emoji": "🌱", "id": "cflife", "name": "CF Life Planner", "status": "LIVE", "url": "https://qamotech.github.io/cflife/"}, {"category": "Games & Apps", "desc": "Family pretend-play browser world — home, garden & market", "emoji": "🏡", "id": "wondertown", "name": "Wondertown Stories", "status": "LIVE", "url": "https://qamotech.github.io/wondertown/"}, {"category": "Games & Apps", "desc": "Sega Genesis retro arcade combat racer", "emoji": "🏎️", "id": "ccars", "name": "Combat Cars", "status": "LIVE", "url": "https://qamotech.github.io/ccars/"}, {"category": "Games & Apps", "desc": "Browser runner game — Apocalypse 2040", "emoji": "🏃", "id": "ev", "name": "Evony Runner: Apocalypse 2040", "status": "LIVE", "url": "https://qamotech.github.io/ev/"}, {"category": "Games & Apps", "desc": "Holiday gift picks & guide pages", "emoji": "🎄", "id": "xsc", "name": "XS Christmas Gift Guide", "status": "LIVE", "url": "https://qamotech.github.io/xsc/"}, {"category": "Dev", "desc": "Private Unity project repository", "emoji": "🧱", "id": "3ddomin8", "name": "3D DomiN8", "status": "PRIVATE", "url": "https://github.com/qamotech/3dDomiN8"}, {"category": "Dev", "desc": "Project landing repository — no live site yet", "emoji": "🎯", "id": "initi8", "name": "INiti8", "status": "REPO", "url": "https://github.com/qamotech/INiti8"}, {"category": "Dev", "desc": "Adaptive Cyber Analysis Interface — developer studio", "emoji": "🛡️", "id": "dd-acai", "name": "ACAI — Cyber Analysis Interface", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/acai-adaptive-cyber-analysis-interface.html"}, {"category": "Dev", "desc": "Asset hub — developer studio", "emoji": "🗄️", "id": "dd-asset-hub", "name": "N8 Asset Hub Prime", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8AHubPrime.html"}, {"category": "Games & Apps", "desc": "Neon conversation lab game", "emoji": "💬", "id": "dd-who-road", "name": "WHO//ROAD — Neon Conversation Lab", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/who-road-convo-lab.html"}, {"category": "Games & Apps", "desc": "Panther arena battler", "emoji": "🐆", "id": "dd-blood-gold", "name": "Blood & Gold: Panther Arena", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/blood-and-gold-panther-arena.html"}, {"category": "Business", "desc": "Tactical utility engine for contractor work", "emoji": "🔨", "id": "dd-tool-belt", "name": "Contractor Tool Belt", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/contractor-tool-belt-tactical-utility-engine.html"}, {"category": "Games & Apps", "desc": "Tower defense — Courage Under Fire", "emoji": "🏰", "id": "dd-qtd", "name": "Qamelot Tower Defense", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qtd-courage-under-fire.html"}, {"category": "Dev", "desc": "40 CSS visual effects & demos", "emoji": "🎨", "id": "dd-css-visuals", "name": "CSS Visuals Library (40)", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/css-visuals-library-40.html"}, {"category": "Games & Apps", "desc": "Blob fighter — the Royale build", "emoji": "🫧", "id": "dd-blob-bash", "name": "Blob Bash Royale: Ascension", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/blob-bash-royale.html"}, {"category": "Dev", "desc": "Animation studio hub", "emoji": "🪃", "id": "dd-anim-hub", "name": "N8 Animation Hub", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8AnimHub.html"}, {"category": "Games & Apps", "desc": "Throwing game — Miyagi style", "emoji": "🥷", "id": "dd-miyagi", "name": "Miyagi Throw!", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/MiyagiThrow.html"}, {"category": "Games & Apps", "desc": "Super Arcade Edition conquest game", "emoji": "👑", "id": "dd-conquest", "name": "Qamelot Conquest: Super Arcade", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-conquest-super-arcade-edition.html"}, {"category": "Dev", "desc": "SVG editor & sandbox", "emoji": "✒️", "id": "dd-svg-sandbox", "name": "SVG Sandbox Studio", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/svg-sandbox-studio.html"}, {"category": "Dev", "desc": "Secure push-to-talk link demo", "emoji": "📡", "id": "dd-ecotechcomm", "name": "EcoTechComm — Secure PTT Link", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/ecotechcomm-secure-ptt-link.html"}, {"category": "Family & School", "desc": "Command your day. Build your future.", "emoji": "🏠", "id": "dd-homehub", "name": "HomeHub", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/homehub.html"}, {"category": "Games & Apps", "desc": "Mecha Strike v5", "emoji": "🤖", "id": "dd-mecha", "name": "Mecha Strike: Transformer Protocol", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/mecha-strike.html"}, {"category": "Dev", "desc": "The AI Context Lab", "emoji": "🧬", "id": "dd-lattice", "name": "Lattice — AI Context Lab", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/lattice-a-the-ai-context-lab.html"}, {"category": "Dev", "desc": "Motion & animation library", "emoji": "🎞️", "id": "dd-motion", "name": "Eco-Tech Motion Library", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/eco-tech-motion-library.html"}, {"category": "Games & Apps", "desc": "Neon pong arcade", "emoji": "🏓", "id": "dd-neon-pong", "name": "Neon Pong", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/neon-pong.html"}, {"category": "Family & School", "desc": "Productivity & biorhythm studio", "emoji": "💓", "id": "dd-pulse", "name": "Pulse — Productivity & Biorhythm", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/pulse-productivity-and-biorhythm-studio.html"}, {"category": "Games & Apps", "desc": "Grail Matrix game", "emoji": "🔺", "id": "dd-tri-nexus", "name": "TRI-NEXUS: Grail Matrix", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/tri-nexus-grail-matrix.html"}, {"category": "Family & School", "desc": "Sci-fi math core drills", "emoji": "🧮", "id": "dd-qamomath", "name": "QamoMathCore // SCI-FI_NEXUS", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamomathcore-sci-fi-nexus.html"}, {"category": "Family & School", "desc": "Math core practice", "emoji": "➗", "id": "dd-math-core", "name": "QAMELOT // MATH_CORE", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-math-core.html"}, {"category": "Dev", "desc": "Media component studio page", "emoji": "🎬", "id": "dd-media-comp", "name": "Qamelot Media Component", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-media-2.html"}, {"category": "Dev", "desc": "Forward Flick Edition media page", "emoji": "🎥", "id": "dd-media-flick", "name": "Qamelot Media — Forward Flick", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/qamelot-media-3.html"}, {"category": "Dev", "desc": "Sprite creation studio", "emoji": "👾", "id": "dd-spriteforge", "name": "SpriteForge Studio", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/spriteforge-studio.html"}, {"category": "Games & Apps", "desc": "Stix Stax Stonz game", "emoji": "🪨", "id": "dd-stix", "name": "Stix Stax Stonz: Cyber Camelot", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/stix-stax-stonz.html"}, {"category": "Dev", "desc": "Task management studio", "emoji": "✅", "id": "dd-task-forge", "name": "Task Forge", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/task-forge.html"}, {"category": "Dev", "desc": "Your browser workbench", "emoji": "🧰", "id": "dd-n8-tools", "name": "N8 Tools", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/n8-tools.html"}, {"category": "Dev", "desc": "Creative media prompt arcade", "emoji": "✨", "id": "dd-funpromptz", "name": "funPromptz", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/funPromptz.html"}, {"category": "Dev", "desc": "Animated AI webbuilding command deck", "emoji": "📝", "id": "dd-masterprompt", "name": "masterPrompt", "status": "LIVE", "url": "https://qamotech.github.io/DevDashboard/masterPrompt.html"}];
 var CATS = ['Games & Apps','Business','Dev','Family & School','Quick Links'];
 var LS = { fav:'n8cd.favorites', rec:'n8cd.recents', custom:'n8cd.customTiles', set:'n8cd.settings', wx:'n8cd.weather', note:'n8cd.note', todos:'n8cd.todos', opens:'n8cd.opens', searches:'n8cd.searches' };
 
@@ -868,7 +942,11 @@ function buzz(ms){ if (navigator.vibrate) { try { navigator.vibrate(ms || 12); }
 
 /* ---------- Toasts ---------- */
 function toast(msg){
-  var box = $('toasts'); var t = document.createElement('div');
+  var box = $('toasts');
+  var kids = box.querySelectorAll('.toast');
+  for (var i = 0; i < kids.length; i++){ if (kids[i].textContent === msg) return; }
+  while (box.querySelectorAll('.toast').length >= 2){ var old = box.querySelector('.toast'); if (old) old.remove(); else break; }
+  var t = document.createElement('div');
   t.className = 'toast'; t.textContent = msg; box.appendChild(t);
   setTimeout(function(){ t.classList.add('bye'); setTimeout(function(){ t.remove(); }, 320); }, 2600);
 }
@@ -919,7 +997,7 @@ document.addEventListener('click', function(e){
 var favorites = loadJSON(LS.fav, []);
 var recents = loadJSON(LS.rec, []);
 var customTiles = loadJSON(LS.custom, []);
-var settings = Object.assign({ newTab:false, weather:true, accent:'orange', density:'comfort' }, loadJSON(LS.set, {}));
+var settings = Object.assign({ newTab:false, weather:true, accent:'orange', density:'comfort', wxDetail:false }, loadJSON(LS.set, {}));
 var opensMemo = { date:'', raw:null, count:0 };
 function opensToday(){
   var today = new Date().toDateString();
@@ -1228,6 +1306,7 @@ function tickClock(){
   }
   if (ckS.textContent !== ss) ckS.textContent = ss;
   if (ckAp.textContent !== ampm) ckAp.textContent = ampm;
+  if (typeof updateWxAge === 'function') updateWxAge();
 }
 tickClock(); setInterval(tickClock, 1000);
 
@@ -1256,35 +1335,235 @@ function wxIcon(code){
 }
 function fmtClock(ts){ var d = new Date(ts); var h = d.getHours(); var ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + ap; }
 var lastWeather = null;
+/* ---------- Weather helpers + detail (v1.12.0) ---------- */
+var wxDetail = null;        /* { aq, pollen, alerts, at } — lazy-loaded deep data */
+var wxDetailLoaded = false;
+var wxStaleNow = false;
+function wxCompass(deg){
+  if (deg === null || deg === undefined || isNaN(deg)) return null;
+  var dirs = ['N','NE','E','SE','S','SW','W','NW'];
+  var arrows = ['⬇','↙','⬅','↖','⬆','↗','➡','↘'];
+  var i = Math.round((((deg % 360) + 360) % 360) / 45) % 8;
+  return { label: dirs[i], arrow: arrows[i] };
+}
+function wxUvCat(uv){
+  if (uv === null || uv === undefined || isNaN(uv)) return null;
+  uv = Math.round(uv);
+  if (uv <= 2) return { label:'Low', cls:'c-good', v:uv };
+  if (uv <= 5) return { label:'Moderate', cls:'c-mod', v:uv };
+  if (uv <= 7) return { label:'High', cls:'c-usg', v:uv };
+  if (uv <= 10) return { label:'Very high', cls:'c-bad', v:uv };
+  return { label:'Extreme', cls:'c-haz', v:uv };
+}
+function wxAqiCat(aqi){
+  if (aqi === null || aqi === undefined || isNaN(aqi)) return null;
+  aqi = Math.round(aqi);
+  if (aqi <= 50) return { label:'Good', cls:'c-good', v:aqi };
+  if (aqi <= 100) return { label:'Moderate', cls:'c-mod', v:aqi };
+  if (aqi <= 150) return { label:'Unhealthy for sensitive groups', cls:'c-usg', v:aqi };
+  if (aqi <= 200) return { label:'Unhealthy', cls:'c-bad', v:aqi };
+  if (aqi <= 300) return { label:'Very unhealthy', cls:'c-vbad', v:aqi };
+  return { label:'Hazardous', cls:'c-haz', v:aqi };
+}
+function wxMoon(d){
+  var syn = 29.530588853;
+  var age = ((d.getTime() / 86400000) - 10957.75) % syn; if (age < 0) age += syn;
+  var illum = Math.round((1 - Math.cos(2 * Math.PI * age / syn)) / 2 * 100);
+  var names = ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
+  var emos = ['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];
+  var idx = Math.floor(((age / syn) * 8 + 0.5)) % 8;
+  return { name: names[idx], e: emos[idx], illum: illum };
+}
+function wxRelAge(ts){
+  if (!ts) return '';
+  var s = Math.max(0, Math.round((Date.now() - ts) / 1000));
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s / 60) + ' min ago';
+  return fmtClock(ts);
+}
+function updateWxAge(){
+  var el = $('wx-age');
+  if (el && lastWeather && lastWeather.fetchedAt) el.textContent = ' • ' + (wxStaleNow ? '⚠️ offline copy from ' : 'updated ') + wxRelAge(lastWeather.fetchedAt);
+}
+function wxDismissed(){ try { return JSON.parse(sessionStorage.getItem('n8cd.wxDismiss') || '[]'); } catch(e){ return []; } }
+function renderNwsBanner(){
+  var el = $('wx-nws'); if (!el) return;
+  var alerts = (wxDetail && wxDetail.alerts) ? wxDetail.alerts : [];
+  var dis = wxDismissed();
+  var live = alerts.filter(function(a){ return dis.indexOf(a.id) === -1; });
+  if (!live.length){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = '⚠️ <b>' + escapeHtml(live[0].event) + '</b> in effect for Baltimore' + (live.length > 1 ? ' (+' + (live.length - 1) + ' more)' : '') + ' — open Full weather for details.<button type="button" data-dismiss="' + escapeHtml(live[0].id) + '" aria-label="Dismiss alert">✕</button>';
+}
+function renderWxDetail(){
+  var panel = $('wx-detail'); if (!panel || panel.hidden) return;
+  var w = lastWeather;
+  var aEl = $('wx-alerts');
+  var alerts = (wxDetail && wxDetail.alerts) ? wxDetail.alerts : null;
+  var dis = wxDismissed();
+  if (alerts && alerts.length){
+    var live = alerts.filter(function(a){ return dis.indexOf(a.id) === -1; });
+    aEl.innerHTML = live.length ? live.map(function(a){
+      return '<div class="wx-acard"><button type="button" data-dismiss="' + escapeHtml(a.id) + '" aria-label="Dismiss alert">✕</button><div class="wx-ae">⚠️ ' + escapeHtml(a.event) + (a.severity ? ' • ' + escapeHtml(a.severity) : '') + '</div>' +
+      (a.headline ? '<div class="wx-ah">' + escapeHtml(a.headline) + '</div>' : '') +
+      (a.ends ? '<div class="wx-am">Ends ' + fmtClock(new Date(a.ends).getTime()) + ' • ' + new Date(a.ends).toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' }) + '</div>' : '') + '</div>';
+    }).join('') : '<div class="wx-none">All alerts dismissed for this session.</div>';
+  } else if (alerts){ aEl.innerHTML = '<div class="wx-none">✅ No active NWS alerts for Baltimore.</div>'; }
+  else aEl.innerHTML = '<div class="wx-none">Alert check unavailable right now.</div>';
+  var g = [];
+  function stat(k, v, s){ g.push('<div class="wx-stat"><div class="wx-k">' + k + '</div><div class="wx-v">' + v + '</div>' + (s ? '<div class="wx-s">' + s + '</div>' : '') + '</div>'); }
+  if (w && w.now){
+    var n = w.now;
+    if (n.feels !== null && n.feels !== undefined) stat('🌡️ Feels like', n.feels + '°F', 'Actual ' + n.temp + '°F');
+    if (n.hum !== null && n.hum !== undefined) stat('💧 Humidity', n.hum + '%', (n.dew !== null && n.dew !== undefined) ? 'Dew point ' + n.dew + '°F' : '');
+    else if (n.dew !== null && n.dew !== undefined) stat('💦 Dew point', n.dew + '°F', '');
+    if (n.pres) stat('🧭 Pressure', (n.pres * 0.02953).toFixed(2) + ' inHg', n.tend || '');
+    var comp = wxCompass(n.wdir);
+    if (n.wind !== null && n.wind !== undefined) stat('💨 Wind', (comp ? comp.arrow + ' ' : '') + n.wind + ' mph', (comp ? 'from the ' + comp.label : '') + (n.gusts ? ' • gusts ' + n.gusts + ' mph' : ''));
+    var uvNow = (w.hours && w.hours.length) ? w.hours[0].uv : null;
+    var uvc = wxUvCat(uvNow);
+    if (uvc) stat('☀️ UV index', String(uvc.v), '<span class="wx-chip ' + uvc.cls + '">' + uvc.label + '</span>');
+    var vis = (w.hours && w.hours.length) ? w.hours[0].vis : null;
+    if (vis !== null && vis !== undefined) stat('👀 Visibility', vis + ' mi', '');
+  }
+  if (wxDetail && wxDetail.aq){
+    var ac = wxAqiCat(wxDetail.aq.aqi);
+    if (ac) stat('🌫️ Air quality', 'AQI ' + ac.v, '<span class="wx-chip ' + ac.cls + '">' + ac.label + '</span>' + (wxDetail.aq.pm25 !== null && wxDetail.aq.pm25 !== undefined ? ' • PM2.5 ' + Math.round(wxDetail.aq.pm25) + ' µg/m³' : ''));
+  } else {
+    g.push('<div class="wx-stat"><div class="wx-k">🌫️ Air quality</div><div class="wx-v">…</div><div class="wx-s">loading</div></div>');
+  }
+  $('wx-grid').innerHTML = g.length ? g.join('') : '<div class="wx-none">No current data yet.</div>';
+  var hh = '';
+  if (w && w.hours && w.hours.length){
+    hh = w.hours.map(function(h, i){
+      var ic = wxIcon(h.code);
+      var label = i === 0 ? '<span class="wx-nowpill">NOW</span>' : h.label;
+      return '<div class="wx-hcell' + (i === 0 ? ' now' : '') + '"><div class="wx-hh">' + label + '</div><div class="wx-he">' + ic.e + '</div><div class="wx-ht">' + h.temp + '°</div><div class="wx-hp">' + (h.pop === null || h.pop === undefined ? '—' : '💧' + h.pop + '%') + '</div></div>';
+    }).join('');
+  }
+  $('wx-hours').innerHTML = hh || '<div class="wx-none">Hourly data unavailable.</div>';
+  var as = '';
+  if (w && w.days && w.days[0]){
+    var t0 = w.days[0];
+    var moon = wxMoon(new Date());
+    as += '<span>🌅 Sunrise <b>' + t0.rise + '</b></span><span>🌇 Sunset <b>' + t0.set + '</b></span>';
+    if (w.sun && w.sun.rise && w.sun.set){
+      var rD = new Date(w.sun.rise), sD = new Date(w.sun.set), nowD2 = new Date();
+      var dl = Math.round((sD - rD) / 60000);
+      as += '<span>⏱️ <b>' + Math.floor(dl / 60) + 'h ' + (dl % 60) + 'm</b> of daylight</span>';
+      if (nowD2 < sD && nowD2 > rD){ var sm = Math.round((sD - nowD2) / 60000); as += '<span>🌇 Sun sets in <b>' + Math.floor(sm / 60) + 'h ' + (sm % 60) + 'm</b></span>'; }
+      else if (nowD2 >= sD) as += '<span>🌙 Dark now' + (w.days[1] && w.days[1].rise ? ' • sunrise tomorrow <b>' + w.days[1].rise + '</b>' : '') + '</span>';
+      else { var rm = Math.round((rD - nowD2) / 60000); as += '<span>🌅 Sun rises in <b>' + Math.floor(rm / 60) + 'h ' + (rm % 60) + 'm</b></span>'; }
+    }
+    as += '<span>' + moon.e + ' <b>' + moon.name + '</b> • ' + moon.illum + '% lit</span>';
+  }
+  $('wx-astro').innerHTML = as || '<div class="wx-none">—</div>';
+  var dr = '';
+  if (w && w.days){
+    dr = w.days.map(function(day, i){
+      var parts = String(day.date).split('-');
+      var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      var name = i === 0 ? 'Today' : dt.toLocaleDateString('en-US', { weekday:'short' }) + ' ' + Number(parts[1]) + '/' + Number(parts[2]);
+      var ic = wxIcon(day.code);
+      var comp2 = wxCompass(day.wdir);
+      var uv2 = wxUvCat(day.uvmax);
+      var meta = '💧 ' + (day.rain === null || day.rain === undefined ? '—' : day.rain + '%') + (day.psum ? ' · ' + day.psum + ' in' : '') +
+        ' • 💨 ' + day.wind + ' mph' + (day.gusts ? ' gusts ' + day.gusts : '') + (comp2 ? ' ' + comp2.label : '') +
+        (uv2 ? ' • ☀️ UV ' + uv2.v + ' ' + uv2.label : '') +
+        (day.rise ? '<br>🌅 ' + day.rise + ' • 🌇 ' + day.set : '');
+      return '<div class="wx-drow" style="animation-delay:' + (i * 60) + 'ms"><span class="wx-dd">' + name + '</span><span class="wx-de">' + ic.e + '</span><span class="wx-dt">' + day.hi + '° / ' + day.lo + '°</span><span class="wx-dm">' + ic.label + '<br>' + meta + '</span></div>';
+    }).join('');
+  }
+  $('wx-drows').innerHTML = dr || '<div class="wx-none">Forecast unavailable.</div>';
+  var pSec = $('wx-pollen-sec');
+  if (wxDetail && wxDetail.pollen && wxDetail.pollen.length){
+    pSec.hidden = false;
+    $('wx-pollen').innerHTML = wxDetail.pollen.map(function(p){
+      var lvl = p.v <= 0 ? 'None' : p.v < 10 ? 'Low' : p.v < 50 ? 'Moderate' : 'High';
+      return '<span class="wx-pol">' + p.name + ' <b>' + p.v + '</b> grains/m³ • ' + lvl + '</span>';
+    }).join('');
+  } else pSec.hidden = true;
+  $('wx-src').textContent = 'Sources: Open-Meteo forecast + air quality • NOAA/NWS alerts' + (w && w.fetchedAt ? ' • forecast ' + fmtClock(w.fetchedAt) : '') + (wxDetail && wxDetail.at ? ' • detail ' + fmtClock(wxDetail.at) : '');
+}
+function loadWxDetail(force){
+  if (!force && wxDetailLoaded){ renderWxDetail(); renderNwsBanner(); return; }
+  if (!force){
+    var c = loadJSON('n8cd.wxdetail', null);
+    if (c && c.at && (Date.now() - c.at) < 30 * 60 * 1000){ wxDetail = c; wxDetailLoaded = true; renderWxDetail(); renderNwsBanner(); return; }
+  }
+  var aqUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=39.32&longitude=-76.55&current=us_aqi,pm2_5,pm10,ozone&hourly=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&timezone=America%2FNew_York&forecast_days=2';
+  var nwsUrl = 'https://api.weather.gov/alerts/active?point=39.32,-76.55';
+  var got = { aq:null, pollen:null, alerts:null };
+  var done = 0;
+  function fin(){
+    if (++done < 2) return;
+    wxDetail = { aq: got.aq, pollen: got.pollen, alerts: got.alerts, at: Date.now() };
+    wxDetailLoaded = true;
+    saveJSON('n8cd.wxdetail', wxDetail);
+    renderWxDetail(); renderNwsBanner();
+  }
+  fetch(aqUrl).then(function(r){ return r.json(); }).then(function(j){
+    var cur = j.current || {};
+    if (cur.us_aqi !== null && cur.us_aqi !== undefined) got.aq = { aqi: Math.round(cur.us_aqi), pm25: cur.pm2_5, pm10: cur.pm10, o3: cur.ozone };
+    var hr = j.hourly || {};
+    var types = [['alder_pollen','Alder'],['birch_pollen','Birch'],['grass_pollen','Grass'],['mugwort_pollen','Mugwort'],['olive_pollen','Olive'],['ragweed_pollen','Ragweed']];
+    var pol = [];
+    types.forEach(function(t){
+      var arr = hr[t[0]] || [], mx = null;
+      for (var i = 0; i < Math.min(arr.length, 24); i++){ if (arr[i] !== null && arr[i] !== undefined && (mx === null || arr[i] > mx)) mx = arr[i]; }
+      if (mx !== null) pol.push({ name: t[1], v: Math.round(mx * 10) / 10 });
+    });
+    if (pol.length) got.pollen = pol;
+  }).catch(function(){}).then(fin);
+  fetch(nwsUrl).then(function(r){ return r.json(); }).then(function(j){
+    var feats = j.features || [];
+    got.alerts = feats.map(function(f){
+      var p = f.properties || {};
+      return { id: f.id || p.id || (p.event + '|' + (p.onset || '')), event: p.event || 'Weather alert', severity: p.severity || '', headline: p.headline || '', ends: p.ends || p.expires || '' };
+    });
+  }).catch(function(){ got.alerts = null; }).then(fin);
+}
+function wxCopySummary(){
+  var w = lastWeather; if (!w || !w.now){ toast('🌦️ No weather loaded yet'); return; }
+  var n = wxIcon(w.now.code);
+  var t0 = w.days && w.days[0];
+  var txt = '🌦️ Baltimore now: ' + n.e + ' ' + w.now.temp + '°F ' + n.label + (w.now.feels !== null && w.now.feels !== undefined ? ', feels ' + w.now.feels + '°' : '') + (t0 ? ' • Today ' + t0.hi + '°/' + t0.lo + '°, rain ' + (t0.rain === null || t0.rain === undefined ? '—' : t0.rain + '%') : '');
+  if (wxDetail && wxDetail.aq) txt += ' • AQI ' + wxDetail.aq.aqi;
+  if (wxDetail && wxDetail.alerts && wxDetail.alerts.length) txt += ' • ⚠️ ' + wxDetail.alerts[0].event;
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast('📋 Weather summary copied'); }).catch(function(){ toast('📋 Copy not available here'); });
+  else toast('📋 Copy not available here');
+}
+function setWxDetail(open, skipSave){
+  var panel = $('wx-detail'), btn = $('wx-expand');
+  if (!panel || !btn) return;
+  panel.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open){ loadWxDetail(false); renderWxDetail(); }
+  if (!skipSave){ settings.wxDetail = open; saveJSON(LS.set, settings); }
+}
 function renderWeather(w, stale){
   lastWeather = w;
+  wxStaleNow = !!stale;
   var nowEl = $('wx-now'), daysEl = $('wx-days');
   if (w.now){
     var n = wxIcon(w.now.code);
     var motion = (w.now.code === 0 || w.now.code === 1) ? ' spin' : (w.now.code === 2 || w.now.code === 3) ? ' sway' : '';
-    var updTxt = w.fetchedAt ? (' • ' + (stale ? '⚠️ offline copy from ' : 'updated ') + fmtClock(w.fetchedAt)) : (stale ? ' • offline copy' : '');
-    nowEl.innerHTML = '<span class="wx-ic' + motion + '">' + n.e + '</span> Baltimore ' + w.now.temp + '°F<br><span class="wx-now-sub">' + n.label + ' • 💨 ' + w.now.wind + ' mph' + (w.now.feels !== null && w.now.feels !== undefined ? '<br>Feels like ' + w.now.feels + '°' : '') + (w.now.hum !== null && w.now.hum !== undefined ? ' • 💧 ' + w.now.hum + '% humidity' : '') + (w.days && w.days[0] && w.days[0].rise ? '<br>🌅 ' + w.days[0].rise + ' • 🌇 ' + w.days[0].set : '') + updTxt + '</span>';
+    var comp = wxCompass(w.now.wdir);
+    nowEl.innerHTML = '<span class="wx-ic' + motion + '">' + n.e + '</span> Baltimore ' + w.now.temp + '°F<br><span class="wx-now-sub">' + n.label + ' • 💨 ' + w.now.wind + ' mph' + (comp ? ' ' + comp.arrow + ' ' + comp.label : '') + (w.now.feels !== null && w.now.feels !== undefined ? '<br>Feels like ' + w.now.feels + '°' : '') + (w.now.hum !== null && w.now.hum !== undefined ? ' • 💧 ' + w.now.hum + '% humidity' : '') + (w.days && w.days[0] && w.days[0].rise ? '<br>🌅 ' + w.days[0].rise + ' • 🌇 ' + w.days[0].set : '') + '<span id="wx-age"></span></span>';
   }
-  daysEl.innerHTML = '';
-  w.days.forEach(function(day, i){
+  var html = '';
+  (w.days || []).forEach(function(day, i){
     var parts = String(day.date).split('-');
     var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     var name = i === 0 ? 'Today' : dt.toLocaleDateString('en-US', { weekday:'short' });
     var ic = wxIcon(day.code);
-    var cell = document.createElement('div');
-    cell.className = 'wx-day'; cell.style.animationDelay = (i * 60) + 'ms'; cell.title = ic.label;
     var rain = (day.rain === null || day.rain === undefined) ? '—' : day.rain + '%';
-    cell.innerHTML = '<div class="wx-day-name">' + name + '</div><div class="wx-day-emoji">' + ic.e + '</div>' +
+    var label = (i === 0 ? 'Today' : dt.toLocaleDateString('en-US', { weekday:'long' })) + ': ' + ic.label + ', high ' + day.hi + ' degrees, low ' + day.lo + ' degrees, rain ' + rain + ', wind ' + day.wind + ' mph';
+    html += '<div class="wx-day" data-i="' + i + '" role="button" tabindex="0" title="' + ic.label + '" aria-label="' + label + '" style="animation-delay:' + (i * 60) + 'ms"><div class="wx-day-name">' + name + '</div><div class="wx-day-emoji">' + ic.e + '</div>' +
       '<div class="wx-day-temps"><span class="wx-hi">' + day.hi + '°</span> <span class="wx-lo">' + day.lo + '°</span></div>' +
-      '<div class="wx-day-meta">💧 ' + rain + ' <span class="wx-wind">💨 ' + day.wind + '</span></div>';
-    cell.addEventListener('click', function(e){ e.stopPropagation();
-      var msg = (i === 0 ? 'Today' : dt.toLocaleDateString('en-US', { weekday:'long' })) + ': ' + ic.e + ' ' + ic.label + ' — high ' + day.hi + '° / low ' + day.lo + '°, rain ' + rain + ', wind 💨 ' + day.wind + ' mph';
-      if (day.rise) msg += ' • 🌅 ' + day.rise + ' 🌇 ' + day.set;
-      toast(msg);
-      buzz(10);
-    });
-    daysEl.appendChild(cell);
+      '<div class="wx-day-meta">💧 ' + rain + ' <span class="wx-wind">💨 ' + day.wind + '</span></div></div>';
   });
+  daysEl.innerHTML = html;
   var shiftEl = $('wx-shift');
   if (w.shift){
     var sic = wxIcon(w.shift.code);
@@ -1302,31 +1581,53 @@ function renderWeather(w, stale){
     else alertEl.hidden = true;
   }
   updateBrief(w);
+  updateWxAge();
+  renderNwsBanner();
+  renderWxDetail();
 }
 function loadWeather(force){
-  if (!settings.weather){ $('weather').style.display = 'none'; return; }
+  if (!settings.weather){ $('weather').style.display = 'none'; var ex0 = $('wx-expand'); if (ex0) ex0.style.display = 'none'; var dt0 = $('wx-detail'); if (dt0) dt0.hidden = true; return; }
   $('weather').style.display = '';
   var cachedWx = loadJSON(LS.wx, null);
   if (cachedWx && cachedWx.days && cachedWx.days.length){
     renderWeather(cachedWx, false);
+    if (!wxDetailLoaded){ setTimeout(function(){ loadWxDetail(false); }, 1200); }
     if (!force && cachedWx.fetchedAt && (Date.now() - cachedWx.fetchedAt) < 30 * 60 * 1000) return;
   }
-  var url = 'https://api.open-meteo.com/v1/forecast?latitude=39.32&longitude=-76.55&current=temperature_2m,weather_code,wind_speed_10m,apparent_temperature' +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset' +
-    '&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m,relative_humidity_2m' +
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=39.32&longitude=-76.55&current=temperature_2m,weather_code,wind_speed_10m,apparent_temperature,relative_humidity_2m,dew_point_2m,pressure_msl,wind_direction_10m,wind_gusts_10m,is_day' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset' +
+    '&hourly=temperature_2m,weather_code,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,dew_point_2m,pressure_msl,uv_index,visibility' +
     '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=7';
-  fetch(url).then(function(r){ return r.json(); }).then(function(j){
+  var fetchOpts = {}, ctrl = null;
+  if (window.AbortController){ ctrl = new AbortController(); fetchOpts.signal = ctrl.signal; setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 8000); }
+  fetch(url, fetchOpts).then(function(r){ return r.json(); }).then(function(j){
     var d = j.daily || {}, times = d.time || [], days = [];
     var fmtT = function(iso){ if (!iso) return ''; var p = String(iso).split('T')[1] || ''; var hm = p.split(':'); var hh = Number(hm[0]); var ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12 || 12; return hh + ':' + hm[1] + ' ' + ap; };
+    var r2 = function(x){ return (x === null || x === undefined || isNaN(x)) ? null : Math.round(x * 100) / 100; };
     for (var i = 0; i < times.length; i++){
       days.push({ date: times[i], code: (d.weather_code||[])[i], hi: Math.round((d.temperature_2m_max||[])[i]),
         lo: Math.round((d.temperature_2m_min||[])[i]), rain: (d.precipitation_probability_max||[])[i],
-        wind: Math.round((d.wind_speed_10m_max||[])[i]), rise: fmtT((d.sunrise||[])[i]), set: fmtT((d.sunset||[])[i]) });
+        wind: Math.round((d.wind_speed_10m_max||[])[i]), rise: fmtT((d.sunrise||[])[i]), set: fmtT((d.sunset||[])[i]),
+        psum: (function(v){ return v === null || v === undefined ? null : Math.round(v / 25.4 * 100) / 100; })((d.precipitation_sum||[])[i]),
+        uvmax: (d.uv_index_max||[])[i], gusts: (function(v){ return v === null || v === undefined ? null : Math.round(v); })((d.wind_gusts_10m_max||[])[i]),
+        wdir: (d.wind_direction_10m_dominant||[])[i] });
     }
     if (!days.length) throw new Error('empty');
-    var cur = j.current || (j.current_weather ? { temperature_2m: j.current_weather.temperature, weather_code: j.current_weather.weathercode, wind_speed_10m: j.current_weather.windspeed, apparent_temperature: null } : null);
-    var shift = null;
+    var cur = j.current || null;
     var hr = j.hourly || {}, htimes = hr.time || [];
+    var startIdx = htimes.indexOf(((cur || {}).time || '').slice(0, 13) + ':00');
+    if (startIdx === -1) startIdx = 0;
+    var fmtH = function(iso){ var p = String(iso).split('T')[1] || ''; var hm = p.split(':'); var hh = Number(hm[0]); var ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12 || 12; return hh + ' ' + ap; };
+    var hours = [];
+    for (var k = startIdx; k < Math.min(startIdx + 24, htimes.length); k++){
+      var amt = (hr.precipitation || [])[k], vis = (hr.visibility || [])[k];
+      hours.push({ label: fmtH(htimes[k]), temp: Math.round((hr.temperature_2m || [])[k]), code: (hr.weather_code || [])[k],
+        pop: (hr.precipitation_probability || [])[k],
+        amt: (amt === null || amt === undefined) ? null : Math.round(amt / 25.4 * 100) / 100,
+        uv: (hr.uv_index || [])[k],
+        vis: (vis === null || vis === undefined) ? null : Math.round(vis / 160.934) / 10 });
+    }
+    var shift = null;
     var nowD = new Date();
     var cand = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate(), 7, 30, 0);
     var whenLabel = 'today';
@@ -1335,12 +1636,26 @@ function loadWeather(force){
     var key = cand.getFullYear() + '-' + pad(cand.getMonth() + 1) + '-' + pad(cand.getDate()) + 'T' + pad(cand.getHours()) + ':00';
     var hIdx = htimes.indexOf(key);
     if (hIdx !== -1) shift = { temp: Math.round((hr.temperature_2m || [])[hIdx]), code: (hr.weather_code || [])[hIdx], rain: (hr.precipitation_probability || [])[hIdx], wind: Math.round((hr.wind_speed_10m || [])[hIdx]), when: whenLabel };
-    var humIdx = htimes.indexOf(((j.current || {}).time || '').slice(0, 13) + ':00');
-    var hum = humIdx !== -1 ? (hr.relative_humidity_2m || [])[humIdx] : null;
-    var w = { now: cur ? { temp: Math.round(cur.temperature_2m), code: cur.weather_code, wind: Math.round(cur.wind_speed_10m), feels: (cur.apparent_temperature === null || cur.apparent_temperature === undefined) ? null : Math.round(cur.apparent_temperature), hum: hum } : null, days: days, shift: shift };
+    var tend = '';
+    var pArr = hr.pressure_msl || [];
+    if (startIdx >= 3 && pArr[startIdx] !== null && pArr[startIdx] !== undefined && pArr[startIdx - 3] !== null && pArr[startIdx - 3] !== undefined){
+      var dp = pArr[startIdx] - pArr[startIdx - 3];
+      tend = dp > 1 ? '▲ Rising' : dp < -1 ? '▼ Falling' : '▬ Steady';
+    }
+    var w = { v: 2, now: cur ? { temp: Math.round(cur.temperature_2m), code: cur.weather_code, wind: Math.round(cur.wind_speed_10m),
+        feels: (cur.apparent_temperature === null || cur.apparent_temperature === undefined) ? null : Math.round(cur.apparent_temperature),
+        hum: (cur.relative_humidity_2m === null || cur.relative_humidity_2m === undefined) ? null : Math.round(cur.relative_humidity_2m),
+        dew: (cur.dew_point_2m === null || cur.dew_point_2m === undefined) ? null : Math.round(cur.dew_point_2m),
+        pres: cur.pressure_msl || null, wdir: cur.wind_direction_10m,
+        gusts: (cur.wind_gusts_10m === null || cur.wind_gusts_10m === undefined) ? null : Math.round(cur.wind_gusts_10m),
+        isDay: cur.is_day, tend: tend } : null,
+      days: days, hours: hours, shift: shift,
+      sun: { rise: (d.sunrise || [])[0] || null, set: (d.sunset || [])[0] || null } };
     w.fetchedAt = Date.now();
     saveJSON(LS.wx, w);
     renderWeather(w, false);
+    var dp2 = $('wx-detail'); if (dp2 && !dp2.hidden) loadWxDetail(true);
+    else if (!wxDetailLoaded){ setTimeout(function(){ loadWxDetail(false); }, 1200); }
   }).catch(function(){
     var cached = loadJSON(LS.wx, null);
     if (cached && cached.days) renderWeather(cached, true);
@@ -1350,6 +1665,57 @@ function loadWeather(force){
     }
   });
 }
+/* Delegated forecast-day taps (v1.12.0): one listener pair for the whole strip */
+(function(){
+  var daysEl = $('wx-days');
+  if (!daysEl) return;
+  function dayToast(cell){
+    var i = Number(cell.getAttribute('data-i'));
+    var w = lastWeather; if (!w || !w.days || !w.days[i]) return;
+    var day = w.days[i];
+    var parts = String(day.date).split('-');
+    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var ic = wxIcon(day.code);
+    var rain = (day.rain === null || day.rain === undefined) ? '—' : day.rain + '%';
+    var msg = (i === 0 ? 'Today' : dt.toLocaleDateString('en-US', { weekday:'long' })) + ': ' + ic.e + ' ' + ic.label + ' — high ' + day.hi + '° / low ' + day.lo + '°, rain ' + rain;
+    if (day.psum !== null && day.psum !== undefined) msg += ' (' + day.psum + ' in)';
+    msg += ', wind 💨 ' + day.wind + ' mph';
+    if (day.gusts !== null && day.gusts !== undefined) msg += ' gusting ' + day.gusts;
+    var uv = wxUvCat(day.uvmax);
+    if (uv) msg += ' • ☀️ UV ' + uv.v + ' ' + uv.label;
+    if (day.rise) msg += ' • 🌅 ' + day.rise + ' 🌇 ' + day.set;
+    toast(msg);
+    buzz(10);
+  }
+  daysEl.addEventListener('click', function(e){
+    var cell = e.target.closest ? e.target.closest('.wx-day') : null;
+    if (cell && cell.getAttribute('data-i') !== null){ e.stopPropagation(); dayToast(cell); }
+  });
+  daysEl.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('wx-day')){
+      e.preventDefault(); dayToast(e.target);
+    }
+  });
+  var ex = $('wx-expand');
+  if (ex) ex.addEventListener('click', function(){ var p = $('wx-detail'); setWxDetail(p.hidden); buzz(8); });
+  var rf = $('wx-refresh2');
+  if (rf) rf.addEventListener('click', function(){ toast('↻ Refreshing weather…'); loadWeather(true); loadWxDetail(true); });
+  var cp = $('wx-copy');
+  if (cp) cp.addEventListener('click', wxCopySummary);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-dismiss]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-dismiss');
+    var dis = wxDismissed();
+    if (dis.indexOf(id) === -1) dis.push(id);
+    try { sessionStorage.setItem('n8cd.wxDismiss', JSON.stringify(dis)); } catch(err){}
+    renderNwsBanner(); renderWxDetail();
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && settings.weather) loadWeather(false);
+  });
+})();
+
 
 /* ---------- Daily Brief (Feature 5) ---------- */
 var VERSES = [
@@ -1376,6 +1742,10 @@ function updateBrief(w){
     var rainy = w.days.filter(function(d){ return (d.rain || 0) >= 40; });
     if (rainy.length) line += ' Wettest day ahead: ' + rainy[0].date.slice(5) + ' at ' + rainy[0].rain + '%.';
     else line += ' No rainy days in the week ahead.';
+    var warm = w.days[0], cold = w.days[0];
+    w.days.forEach(function(d){ if (d.hi > warm.hi) warm = d; if (d.lo < cold.lo) cold = d; });
+    var dn = function(d){ var p = String(d.date).split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString('en-US', { weekday:'short' }); };
+    line += ' Week extremes: warmest ' + dn(warm) + ' ' + warm.hi + '°, coldest ' + dn(cold) + ' night ' + cold.lo + '°.';
   }
   $('brief-line').textContent = line;
   var dayIdx = Math.floor(now.getTime() / 86400000) % VERSES.length;
@@ -1478,7 +1848,7 @@ function saveSearch(q){
       }));
       if (data.settings && typeof data.settings === 'object'){
         var st = loadJSON(LS.set, {});
-        ['newTab','weather','accent','density','hideInstallHint'].forEach(function(k){ if (k in data.settings) st[k] = data.settings[k]; });
+        ['newTab','weather','accent','density','hideInstallHint','wxDetail'].forEach(function(k){ if (k in data.settings) st[k] = data.settings[k]; });
         saveJSON(LS.set, st);
       }
       return { ok:true, msg:'Deck data imported — reloading…' };
@@ -1558,6 +1928,7 @@ $('search').addEventListener('input', function(){
 });
 $('search').addEventListener('keydown', function(e){
   if (e.key === 'Enter' && query.trim().length >= 2){ saveSearch(query.trim()); renderSearches(); }
+  if (e.key === 'Escape'){ query = ''; this.value = ''; $('search-clear').hidden = true; document.body.classList.remove('searching'); render(); }
 });
 $('search').addEventListener('focus', function(){ document.body.classList.add('searching'); });
 $('search').addEventListener('blur', function(){ if (!query) document.body.classList.remove('searching'); });
@@ -1565,6 +1936,29 @@ document.addEventListener('keydown', function(e){
   if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')){
     e.preventDefault(); scrollTo({ top:0, behavior:'smooth' }); $('search').focus();
   }
+});
+/* Arrow-key tile navigation (v1.12.0): roving focus across the visible tile grids */
+document.addEventListener('keydown', function(e){
+  if (!/^Arrow/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey) return;
+  var ae = document.activeElement, tag = (ae && ae.tagName) || '';
+  if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+  if (document.querySelector('.overlay.open') || !$('sheet').hidden) return;
+  var tiles = Array.prototype.filter.call(document.querySelectorAll('.tile'), function(t){ return t.offsetParent !== null; });
+  if (!tiles.length) return;
+  var idx = tiles.indexOf(ae);
+  if (idx === -1){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ tiles[0].focus(); tiles[0].scrollIntoView({ block:'nearest' }); e.preventDefault(); }
+    return;
+  }
+  var rowTop = tiles[idx].offsetTop, cols = 0;
+  tiles.forEach(function(t){ if (t.offsetTop === rowTop) cols++; });
+  if (cols < 1) cols = 1;
+  var next = idx;
+  if (e.key === 'ArrowRight') next = Math.min(idx + 1, tiles.length - 1);
+  else if (e.key === 'ArrowLeft') next = Math.max(idx - 1, 0);
+  else if (e.key === 'ArrowDown') next = Math.min(idx + cols, tiles.length - 1);
+  else if (e.key === 'ArrowUp') next = Math.max(idx - cols, 0);
+  if (next !== idx){ tiles[next].focus(); tiles[next].scrollIntoView({ block:'nearest' }); e.preventDefault(); }
 });
 $('sheet-close').addEventListener('click', closeSheet);
 $('sheet').addEventListener('click', function(e){ if (e.target === this) closeSheet(); });
@@ -1737,6 +2131,9 @@ $('to-top').addEventListener('click', function(){
 function applySettings(){
   if (settings.accent === 'emerald'){ settings.accent = 'orange'; saveJSON(LS.set, settings); }
   document.body.dataset.accent = settings.accent || 'orange';
+  var tcMap = { orange:'#f97316', gold:'#c9930a', ocean:'#0284c7', grape:'#7c3aed', rose:'#db2777' };
+  var tcEl = document.querySelector('meta[name="theme-color"]');
+  if (tcEl) tcEl.setAttribute('content', tcMap[settings.accent] || '#0b1226');
   document.body.classList.toggle('compact', settings.density === 'compact');
   document.querySelectorAll('.accent-btn').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.acc === settings.accent ? 'true' : 'false'); });
   $('density-btn').textContent = '🔤 Density: ' + (settings.density === 'compact' ? 'Compact' : 'Comfort');
@@ -1771,6 +2168,7 @@ $('about-ver').textContent = VERSION;
 var svEl = $('splash-ver'); if (svEl) svEl.textContent = 'Loading your whole world… • v' + VERSION;
 var scEl2 = $('splash-count'); if (scEl2) scEl2.textContent = TILES.length + ' apps • fleet registry Dec 15, 2026';
 var acEl = $('about-count'); if (acEl) acEl.textContent = TILES.length;
+var scEl = $('splash-count'); if (scEl) scEl.textContent = TILES.length + ' apps • fleet registry Dec 26, 2026';
 if (IN_APP){
   var ibEl = $('install-btn'); if (ibEl) ibEl.hidden = true;
   var vbEl = $('voice-btn'); if (vbEl) vbEl.hidden = true;
@@ -1869,6 +2267,7 @@ if (ctlEl && ctlEl.parentNode){
 
 var wxEl2 = $('weather');
 if (wxEl2) wxEl2.addEventListener('click', function(){ toast('↻ Refreshing weather…'); loadWeather(true); });
+if (settings.wxDetail) setWxDetail(true, true);
 (function(){
   var ctl = document.querySelector('.controls');
   if (!ctl) return;
@@ -2294,8 +2693,12 @@ var TOOLS = [
     function draw(){
       if (lastWeather && lastWeather.days){
         var t = lastWeather.days[0], ic = wxIcon(t.code);
+        var extra = '';
+        if (wxDetail && wxDetail.aq){ var ac2 = wxAqiCat(wxDetail.aq.aqi); if (ac2) extra += '<br>🌫️ Air quality: AQI ' + ac2.v + ' (' + ac2.label + ')'; }
+        if (wxDetail && wxDetail.alerts && wxDetail.alerts.length) extra += '<br>⚠️ ' + wxDetail.alerts.length + ' active NWS alert' + (wxDetail.alerts.length > 1 ? 's' : '') + ': ' + escapeHtml(wxDetail.alerts[0].event);
+        if (lastWeather.hours && lastWeather.hours.length >= 3) extra += '<br>🕐 Next hours: ' + lastWeather.hours.slice(0, 3).map(function(h){ return h.label + ' ' + h.temp + '°'; }).join(' • ');
         v.innerHTML = '<h4>🌦️ Baltimore weather</h4><div class="tv-big">' + ic.e + ' ' + (lastWeather.now ? lastWeather.now.temp + '°F' : '') + '</div>' +
-        '<div class="tv-out" style="text-align:center;">Today: ' + ic.label + ' • High ' + t.hi + '° / Low ' + t.lo + '° • Rain ' + (t.rain === null || t.rain === undefined ? '—' : t.rain + '%') + '<br><span class="muted">Full week is in the strip at the top of the deck.</span></div>' +
+        '<div class="tv-out" style="text-align:center;">Today: ' + ic.label + ' • High ' + t.hi + '° / Low ' + t.lo + '° • Rain ' + (t.rain === null || t.rain === undefined ? '—' : t.rain + '%') + extra + '<br><span class="muted">The full deep dive lives under ⤢ Full weather at the top of the deck.</span></div>' +
         '<div class="tv-row" style="justify-content:center;margin-top:10px;"><button class="btn" id="tv-wx-refresh" style="flex:0 1 140px;">↻ Refresh</button></div>';
         $('tv-wx-refresh').addEventListener('click', function(){ loadWeather(); setTimeout(draw, 900); toast('🌦️ Weather refreshed'); });
       } else {
