@@ -1,9 +1,10 @@
 /* N8 Command Deck Mobile — service worker (offline-first)
    Bump VERSION whenever the shell changes so phones pick up the new build.
+   v23 (v1.12.0): version-string fix (VERSION constant + registry dates).
    v22 (v1.12.0): weather expansion shell. v21 (v1.11.0): CORE precaches the
    shell only — the big art (muse.png, the 512px icons) runtime-caches on
    first use via the fetch handler below. */
-const VERSION = 'n8cd-v22';
+const VERSION = 'n8cd-v23';
 const CORE = [
   './',
   './index.html',
